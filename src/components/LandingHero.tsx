@@ -3,18 +3,14 @@ import { Button } from "@/components/ui/button";
 import WaitlistModal from "./WaitlistModal";
 import ContactModal from "./ContactModal";
 import heroBg from "@/assets/hero-bg.jpg";
-
 const LandingHero = () => {
   const [waitlistOpen, setWaitlistOpen] = useState(false);
   const [contactOpen, setContactOpen] = useState(false);
-
-  return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+  return <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
       {/* Background Image */}
-      <div 
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-        style={{ backgroundImage: `url(${heroBg})` }}
-      />
+      <div className="absolute inset-0 bg-cover bg-center bg-no-repeat" style={{
+      backgroundImage: `url(${heroBg})`
+    }} />
       
       {/* Overlay */}
       <div className="absolute inset-0 hero-overlay" />
@@ -30,19 +26,10 @@ const LandingHero = () => {
         
         {/* CTA Buttons */}
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 reveal-delayed">
-          <Button
-            size="lg"
-            onClick={() => setWaitlistOpen(true)}
-            className="min-w-[200px] bg-arrio-forest hover:bg-arrio-forest/90 text-white font-medium"
-          >
+          <Button size="lg" onClick={() => setWaitlistOpen(true)} className="min-w-[200px] bg-arrio-forest hover:bg-arrio-forest/90 text-white font-medium">
             Join the Waitlist
           </Button>
-          <Button
-            size="lg"
-            variant="outline"
-            onClick={() => setContactOpen(true)}
-            className="min-w-[200px] border-arrio-sage text-arrio-sage hover:bg-arrio-sage/10 font-medium"
-          >
+          <Button size="lg" variant="outline" onClick={() => setContactOpen(true)} className="min-w-[200px] border-arrio-sage hover:bg-arrio-sage/10 font-medium text-muted-foreground">
             Contact Us
           </Button>
         </div>
@@ -51,8 +38,6 @@ const LandingHero = () => {
       {/* Modals */}
       <WaitlistModal open={waitlistOpen} onOpenChange={setWaitlistOpen} />
       <ContactModal open={contactOpen} onOpenChange={setContactOpen} />
-    </section>
-  );
+    </section>;
 };
-
 export default LandingHero;
