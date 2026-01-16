@@ -20,13 +20,13 @@ const LandingOverview = () => {
         <div className="grid md:grid-cols-2 gap-16 md:gap-24">
           {/* Left Column */}
           <div>
-            <p className="text-sm tracking-widest text-muted-foreground mb-4">
+            <p className="text-sm tracking-widest text-arrio-base-purple mb-4">
               WHAT WE DO
             </p>
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-light text-foreground mb-8 leading-tight">
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-light text-arrio-base-purple mb-8 leading-tight">
               Objective Clarity for Engineering Leadership
             </h2>
-            <p className="text-muted-foreground text-lg leading-relaxed">
+            <p className="text-arrio-base-purple/80 text-lg leading-relaxed">
               Arrio shifts from subjective "coder-first" activity tracking to a standardised, 
               "code-first" analysis of actual output. By measuring the output and quality of 
               the code itself - rather than vanity metrics like ticket volume or hours logged - 
@@ -42,10 +42,10 @@ const LandingOverview = () => {
                 key={index} 
                 className="border-l-2 border-arrio-forest pl-6 py-2"
               >
-                <h3 className="text-xl font-medium text-foreground mb-3">
+                <h3 className="text-xl font-medium text-arrio-base-purple mb-3">
                   {prop.title}
                 </h3>
-                <p className="text-muted-foreground leading-relaxed">
+                <p className="text-arrio-base-purple/80 leading-relaxed">
                   {prop.description}
                 </p>
               </div>
