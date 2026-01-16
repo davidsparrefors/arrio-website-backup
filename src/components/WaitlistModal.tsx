@@ -63,9 +63,9 @@ const WaitlistModal = ({ open, onOpenChange }: WaitlistModalProps) => {
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-md bg-card border-border">
+      <DialogContent className="sm:max-w-md bg-card border-arrio-sage/20">
         <DialogHeader>
-          <DialogTitle className="text-2xl font-light text-architectural">
+          <DialogTitle className="text-2xl font-light text-architectural text-arrio-base-purple">
             Join the Waitlist
           </DialogTitle>
           <DialogDescription className="text-muted-foreground">
@@ -75,7 +75,7 @@ const WaitlistModal = ({ open, onOpenChange }: WaitlistModalProps) => {
         
         <form onSubmit={handleSubmit} className="space-y-4 mt-4">
           <div className="space-y-2">
-            <Label htmlFor="email" className="text-minimal">Email Address</Label>
+            <Label htmlFor="email" className="text-minimal text-arrio-purple">Email Address</Label>
             <Input
               id="email"
               type="email"
@@ -85,7 +85,7 @@ const WaitlistModal = ({ open, onOpenChange }: WaitlistModalProps) => {
                 setEmail(e.target.value);
                 setError("");
               }}
-              className="bg-input border-border focus:ring-ring"
+              className="bg-input border-arrio-sage/30 focus:ring-arrio-forest focus:border-arrio-forest"
             />
             {error && (
               <p className="text-sm text-destructive">{error}</p>
@@ -95,7 +95,7 @@ const WaitlistModal = ({ open, onOpenChange }: WaitlistModalProps) => {
           <Button
             type="submit"
             disabled={isSubmitting}
-            className="w-full"
+            className="w-full bg-arrio-forest hover:bg-arrio-forest/90 text-white"
           >
             {isSubmitting ? "Joining..." : "Join Waitlist"}
           </Button>
