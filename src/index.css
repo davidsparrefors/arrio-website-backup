@@ -6,64 +6,64 @@
 
 @layer base {
   :root {
+    /* Arrio Brand Colors */
+    --arrio-sage: 149 36% 78%;
+    --arrio-forest: 163 45% 41%;
+    --arrio-blue: 207 98% 30%;
+    --arrio-purple: 262 44% 29%;
+    --arrio-base-purple: 252 51% 17%;
+    
     /* Pure Architecture Palette */
     --background: 0 0% 100%;
-    --foreground: 0 0% 0%;
+    --foreground: 252 51% 17%;
     
     --card: 0 0% 100%;
-    --card-foreground: 0 0% 0%;
+    --card-foreground: 252 51% 17%;
     
     --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 0%;
+    --popover-foreground: 252 51% 17%;
     
-    /* Primary: Pure Black */
-    --primary: 0 0% 0%;
+    /* Primary: Forest Green */
+    --primary: 163 45% 41%;
     --primary-foreground: 0 0% 100%;
     
-    /* Secondary: Pure White */
-    --secondary: 0 0% 100%;
-    --secondary-foreground: 0 0% 0%;
+    /* Secondary: Sage Green */
+    --secondary: 149 36% 78%;
+    --secondary-foreground: 252 51% 17%;
     
-    /* Muted: Subtle Gray */
-    --muted: 0 0% 96%;
-    --muted-foreground: 0 0% 20%;
+    /* Muted: Light Sage */
+    --muted: 149 20% 92%;
+    --muted-foreground: 252 30% 35%;
     
-    /* Accent: Elegant Gray */
-    --accent: 0 0% 95%;
-    --accent-foreground: 0 0% 0%;
+    /* Accent: Smooth Blue */
+    --accent: 207 98% 30%;
+    --accent-foreground: 0 0% 100%;
     
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 100%;
     
-    --border: 0 0% 90%;
-    --input: 0 0% 95%;
-    --ring: 0 0% 0%;
+    --border: 149 20% 85%;
+    --input: 149 15% 95%;
+    --ring: 163 45% 41%;
 
     --radius: 0.5rem;
 
     --sidebar-background: 0 0% 98%;
-
-    --sidebar-foreground: 240 5.3% 26.1%;
-
-    --sidebar-primary: 240 5.9% 10%;
-
-    --sidebar-primary-foreground: 0 0% 98%;
-
-    --sidebar-accent: 240 4.8% 95.9%;
-
-    --sidebar-accent-foreground: 240 5.9% 10%;
-
-    --sidebar-border: 220 13% 91%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --sidebar-foreground: 252 51% 17%;
+    --sidebar-primary: 163 45% 41%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 149 20% 92%;
+    --sidebar-accent-foreground: 252 51% 17%;
+    --sidebar-border: 149 20% 85%;
+    --sidebar-ring: 163 45% 41%;
     
     /* Architecture Gradients */
-    --gradient-hero: linear-gradient(135deg, hsl(0 0% 0% / 0.8), hsl(0 0% 0% / 0.4));
-    --gradient-overlay: linear-gradient(180deg, hsl(0 0% 0% / 0.9), hsl(0 0% 0% / 0.1));
+    --gradient-hero: linear-gradient(135deg, hsl(252 51% 17% / 0.8), hsl(262 44% 29% / 0.4));
+    --gradient-overlay: linear-gradient(180deg, hsl(252 51% 17% / 0.7), hsl(252 51% 17% / 0.2));
     
     /* Elegant Shadows */
-    --shadow-architectural: 0 25px 50px -12px hsl(0 0% 0% / 0.25);
-    --shadow-elegant: 0 10px 30px -10px hsl(0 0% 0% / 0.15);
+    --shadow-architectural: 0 25px 50px -12px hsl(252 51% 17% / 0.25);
+    --shadow-elegant: 0 10px 30px -10px hsl(163 45% 41% / 0.2);
     
     /* Smooth Transitions */
     --transition-smooth: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
@@ -71,41 +71,49 @@
   }
 
   .dark {
-    --background: 0 0% 0%;
+    /* Arrio Brand Colors (same in dark mode) */
+    --arrio-sage: 149 36% 78%;
+    --arrio-forest: 163 45% 41%;
+    --arrio-blue: 207 98% 30%;
+    --arrio-purple: 262 44% 29%;
+    --arrio-base-purple: 252 51% 17%;
+    
+    --background: 252 51% 10%;
     --foreground: 0 0% 100%;
     
-    --card: 0 0% 5%;
+    --card: 252 51% 12%;
     --card-foreground: 0 0% 100%;
     
-    --popover: 0 0% 5%;
+    --popover: 252 51% 12%;
     --popover-foreground: 0 0% 100%;
     
-    --primary: 0 0% 100%;
-    --primary-foreground: 0 0% 0%;
+    --primary: 163 45% 41%;
+    --primary-foreground: 0 0% 100%;
     
-    --secondary: 0 0% 10%;
+    --secondary: 262 44% 29%;
     --secondary-foreground: 0 0% 100%;
     
-    --muted: 0 0% 10%;
-    --muted-foreground: 0 0% 60%;
+    --muted: 252 30% 20%;
+    --muted-foreground: 149 20% 70%;
     
-    --accent: 0 0% 15%;
+    --accent: 207 98% 30%;
     --accent-foreground: 0 0% 100%;
     
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 100%;
     
-    --border: 0 0% 15%;
-    --input: 0 0% 10%;
-    --ring: 0 0% 100%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
+    --border: 252 30% 25%;
+    --input: 252 30% 18%;
+    --ring: 163 45% 41%;
+    
+    --sidebar-background: 252 51% 10%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 163 45% 41%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --sidebar-accent: 252 30% 20%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 252 30% 25%;
+    --sidebar-ring: 163 45% 41%;
   }
 }
 

@@ -33,7 +33,7 @@ const LandingHero = () => {
           <Button
             size="lg"
             onClick={() => setWaitlistOpen(true)}
-            className="min-w-[200px] bg-white text-black hover:bg-white/90 font-medium"
+            className="min-w-[200px] bg-arrio-forest hover:bg-arrio-forest/90 text-white font-medium"
           >
             Join the Waitlist
           </Button>
@@ -41,7 +41,7 @@ const LandingHero = () => {
             size="lg"
             variant="outline"
             onClick={() => setContactOpen(true)}
-            className="min-w-[200px] border-white text-white hover:bg-white/10 font-medium"
+            className="min-w-[200px] border-arrio-sage text-arrio-sage hover:bg-arrio-sage/10 font-medium"
           >
             Contact Us
           </Button>

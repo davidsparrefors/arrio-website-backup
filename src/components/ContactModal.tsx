@@ -80,9 +80,9 @@ const ContactModal = ({ open, onOpenChange }: ContactModalProps) => {
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-lg bg-card border-border">
+      <DialogContent className="sm:max-w-lg bg-card border-arrio-sage/20">
         <DialogHeader>
-          <DialogTitle className="text-2xl font-light text-architectural">
+          <DialogTitle className="text-2xl font-light text-architectural text-arrio-base-purple">
             Get in Touch
           </DialogTitle>
           <DialogDescription className="text-muted-foreground">
@@ -92,14 +92,14 @@ const ContactModal = ({ open, onOpenChange }: ContactModalProps) => {
         
         <form onSubmit={handleSubmit} className="space-y-4 mt-4">
           <div className="space-y-2">
-            <Label htmlFor="name" className="text-minimal">Name</Label>
+            <Label htmlFor="name" className="text-minimal text-arrio-purple">Name</Label>
             <Input
               id="name"
               type="text"
               placeholder="Your name"
               value={formData.name}
               onChange={handleChange("name")}
-              className="bg-input border-border focus:ring-ring"
+              className="bg-input border-arrio-sage/30 focus:ring-arrio-forest focus:border-arrio-forest"
             />
             {errors.name && (
               <p className="text-sm text-destructive">{errors.name}</p>
@@ -107,14 +107,14 @@ const ContactModal = ({ open, onOpenChange }: ContactModalProps) => {
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="contact-email" className="text-minimal">Email</Label>
+            <Label htmlFor="contact-email" className="text-minimal text-arrio-purple">Email</Label>
             <Input
               id="contact-email"
               type="email"
               placeholder="you@example.com"
               value={formData.email}
               onChange={handleChange("email")}
-              className="bg-input border-border focus:ring-ring"
+              className="bg-input border-arrio-sage/30 focus:ring-arrio-forest focus:border-arrio-forest"
             />
             {errors.email && (
               <p className="text-sm text-destructive">{errors.email}</p>
@@ -122,14 +122,14 @@ const ContactModal = ({ open, onOpenChange }: ContactModalProps) => {
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="message" className="text-minimal">Message</Label>
+            <Label htmlFor="message" className="text-minimal text-arrio-purple">Message</Label>
             <Textarea
               id="message"
               placeholder="How can we help you?"
               value={formData.message}
               onChange={handleChange("message")}
               rows={4}
-              className="bg-input border-border focus:ring-ring resize-none"
+              className="bg-input border-arrio-sage/30 focus:ring-arrio-forest focus:border-arrio-forest resize-none"
             />
             {errors.message && (
               <p className="text-sm text-destructive">{errors.message}</p>
@@ -143,7 +143,7 @@ const ContactModal = ({ open, onOpenChange }: ContactModalProps) => {
           <Button
             type="submit"
             disabled={isSubmitting}
-            className="w-full"
+            className="w-full bg-arrio-forest hover:bg-arrio-forest/90 text-white"
           >
             {isSubmitting ? "Sending..." : "Send Message"}
           </Button>

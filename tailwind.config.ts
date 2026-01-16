@@ -57,6 +57,14 @@ export default {
           border: "hsl(var(--sidebar-border))",
           ring: "hsl(var(--sidebar-ring))",
         },
+        // Arrio Brand Colors
+        arrio: {
+          sage: "hsl(var(--arrio-sage))",
+          forest: "hsl(var(--arrio-forest))",
+          blue: "hsl(var(--arrio-blue))",
+          purple: "hsl(var(--arrio-purple))",
+          "base-purple": "hsl(var(--arrio-base-purple))",
+        },
       },
       borderRadius: {
         lg: "var(--radius)",
