@@ -27,10 +27,10 @@ const LandingOverview = () => {
               Objective Clarity for Engineering Leadership
             </h2>
             <p className="text-muted-foreground text-lg leading-relaxed">
-              Arrio shifts from subjective "coder-first" activity tracking to a standardized, 
-              "code-first" analysis of actual output. By measuring the quality and velocity of 
-              the code itself—rather than vanity metrics like ticket volume or hours logged—we 
-              deliver actionable insights into the real-world productivity of both internal 
+              Arrio shifts from subjective "coder-first" activity tracking to a standardised, 
+              "code-first" analysis of actual output. By measuring the output and quality of 
+              the code itself - rather than vanity metrics like ticket volume or hours logged - 
+              we deliver actionable insights into the real-world productivity of both internal 
               teams and external vendors.
             </p>
           </div>
