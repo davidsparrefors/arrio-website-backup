@@ -2,9 +2,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import WaitlistModal from "./WaitlistModal";
 import ContactModal from "./ContactModal";
-
-// Temporary placeholder - user will upload the actual image
-const heroImagePlaceholder = "/placeholder.svg";
+import heroBg from "@/assets/hero-bg.jpg";
 
 const LandingHero = () => {
   const [waitlistOpen, setWaitlistOpen] = useState(false);
@@ -15,7 +13,7 @@ const LandingHero = () => {
       {/* Background Image */}
       <div 
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-        style={{ backgroundImage: `url(${heroImagePlaceholder})` }}
+        style={{ backgroundImage: `url(${heroBg})` }}
       />
       
       {/* Overlay */}
