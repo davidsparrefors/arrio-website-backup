@@ -27,7 +27,7 @@ const LandingCTA = () => {
         >
           Join the Waitlist
         </Button>
-        <p className="text-arrio-sage/60 text-sm mt-6">
+        <p className="text-arrio-sage text-base mt-6">
           Limited spots available for early partners
         </p>
       </div>
