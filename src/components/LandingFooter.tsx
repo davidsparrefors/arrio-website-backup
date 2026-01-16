@@ -38,7 +38,7 @@ const LandingFooter = () => {
           <div>
             <h4 className="text-white font-medium mb-4">Connect</h4>
             <a 
-              href="https://linkedin.com" 
+              href="https://www.linkedin.com/in/david-sparrefors/"
               target="_blank" 
               rel="noopener noreferrer"
               className="text-arrio-sage hover:text-white transition-colors text-sm"
