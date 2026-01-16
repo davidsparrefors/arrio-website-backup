@@ -6,14 +6,9 @@ const LandingCTA = () => {
   const [waitlistOpen, setWaitlistOpen] = useState(false);
 
   return (
-    <section className="py-24 md:py-32 bg-gradient-to-br from-arrio-blue via-arrio-purple to-arrio-base-purple relative overflow-hidden">
-      {/* Sage green accent elements */}
-      <div className="absolute top-0 left-0 w-32 h-32 bg-arrio-sage/10 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2" />
-      <div className="absolute bottom-0 right-0 w-48 h-48 bg-arrio-sage/10 rounded-full blur-3xl translate-x-1/4 translate-y-1/4" />
-      <div className="absolute top-1/2 right-0 w-24 h-24 bg-arrio-sage/5 rounded-full blur-2xl translate-x-1/2" />
-      
-      <div className="container mx-auto px-6 max-w-4xl text-center relative z-10">
-        <p className="text-sm tracking-widest text-arrio-sage mb-4">
+    <section className="py-24 md:py-32 bg-gradient-to-br from-arrio-base-purple to-arrio-purple">
+      <div className="container mx-auto px-6 max-w-4xl text-center">
+        <p className="text-sm tracking-widest text-arrio-sage/80 mb-4">
           EARLY ACCESS
         </p>
         <h2 className="text-3xl md:text-4xl lg:text-5xl font-light text-white mb-6 leading-tight">
@@ -26,7 +21,7 @@ const LandingCTA = () => {
         <Button
           onClick={() => setWaitlistOpen(true)}
           size="lg"
-          className="bg-arrio-sage hover:bg-arrio-sage/90 text-arrio-base-purple px-10 py-6 text-lg font-medium"
+          className="bg-arrio-forest hover:bg-arrio-forest/90 text-white px-10 py-6 text-lg"
         >
           Join the Waitlist
         </Button>
