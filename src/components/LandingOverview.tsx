@@ -24,7 +24,7 @@ const LandingOverview = () => {
               WHAT WE DO
             </p>
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-light text-arrio-base-purple mb-8 leading-tight">
-              Objective Clarity for Engineering Leadership
+              Objective Clarity for Enterprise Software & Strategy
             </h2>
             <p className="text-arrio-base-purple/80 text-lg leading-relaxed">
               Arrio shifts from subjective "coder-first" activity tracking to a standardised, 
