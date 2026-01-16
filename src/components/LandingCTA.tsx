@@ -6,7 +6,9 @@ const LandingCTA = () => {
   const [waitlistOpen, setWaitlistOpen] = useState(false);
 
   return (
-    <section className="py-24 md:py-32 bg-gradient-to-br from-arrio-base-purple to-arrio-purple">
+    <section className="py-24 md:py-32 bg-gradient-to-br from-arrio-base-purple via-arrio-purple to-[#001d83] relative overflow-hidden">
+      {/* Subtle overlay gradient for depth */}
+      <div className="absolute inset-0 bg-gradient-to-t from-arrio-base-purple/40 via-transparent to-arrio-forest/10 pointer-events-none" />
       <div className="container mx-auto px-6 max-w-4xl text-center">
         <p className="text-sm tracking-widest text-arrio-sage/80 mb-4">
           EARLY ACCESS
