@@ -6,7 +6,7 @@ const LandingCTA = () => {
   const [waitlistOpen, setWaitlistOpen] = useState(false);
 
   return (
-    <section className="py-24 md:py-32 bg-arrio-blue">
+    <section className="py-24 md:py-32 bg-gradient-to-br from-arrio-blue via-arrio-purple to-arrio-base-purple">
       <div className="container mx-auto px-6 max-w-4xl text-center">
         <p className="text-sm tracking-widest text-arrio-sage/80 mb-4">
           EARLY ACCESS
