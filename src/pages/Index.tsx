@@ -1,11 +1,17 @@
 import LandingNavigation from "@/components/LandingNavigation";
 import LandingHero from "@/components/LandingHero";
+import LandingOverview from "@/components/LandingOverview";
+import LandingCTA from "@/components/LandingCTA";
+import LandingFooter from "@/components/LandingFooter";
 
 const Index = () => {
   return (
     <div className="min-h-screen">
       <LandingNavigation />
       <LandingHero />
+      <LandingOverview />
+      <LandingCTA />
+      <LandingFooter />
     </div>
   );
 };
