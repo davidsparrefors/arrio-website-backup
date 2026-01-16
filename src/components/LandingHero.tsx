@@ -38,7 +38,7 @@ const LandingHero = () => {
           <Button
             size="lg"
             asChild
-            className="min-w-[200px] bg-arrio-blue hover:bg-arrio-blue/90 text-white font-medium"
+            className="min-w-[200px] bg-arrio-purple hover:bg-arrio-purple/90 text-white font-medium"
           >
             <a href="mailto:david@melioconsult.com?subject=Arrio%20Inquiry">Contact Us</a>
           </Button>
