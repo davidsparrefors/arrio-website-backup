@@ -27,10 +27,10 @@ const LandingFooter = () => {
           <div>
             <h4 className="text-white font-medium mb-4">Contact</h4>
             <a 
-              href="mailto:david@melioconsult.com" 
+              href="mailto:david@arrio.ai" 
               className="text-arrio-sage hover:text-white transition-colors text-sm"
             >
-              david@melioconsult.com
+              david@arrio.ai
             </a>
           </div>
 
