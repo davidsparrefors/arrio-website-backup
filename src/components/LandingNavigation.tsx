@@ -1,4 +1,4 @@
-import arrioLogo from "@/assets/arrio-logo.png";
+import arrioLogo from "@/assets/arrio-logo-full.svg";
 
 const LandingNavigation = () => {
   return (
