@@ -26,7 +26,7 @@ const LandingHero = () => {
             Join the Waitlist
           </Button>
           <Button size="lg" asChild className="min-w-[200px] bg-arrio-purple hover:bg-arrio-purple/90 text-white font-medium">
-            <a href="mailto:david@melioconsult.com?subject=Arrio%20Inquiry">Contact Us</a>
+            <a href="mailto:david@arrio.ai?subject=Arrio%20Inquiry">Contact Us</a>
           </Button>
         </div>
       </div>
