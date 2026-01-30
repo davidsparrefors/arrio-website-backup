@@ -1,22 +1,21 @@
 
-## Set Arrio Logo as Website Favicon
+
+## Update Contact Email to david@arrio.ai
 
 ### What Will Change
-The browser tab icon (favicon) will be updated to display the Arrio logo you provided.
+The contact email will be updated from `david@melioconsult.com` to `david@arrio.ai` in two locations on the landing page.
 
-### Technical Steps
+### Files to Modify
 
-**1. Copy the uploaded PNG to the public folder**
-- Copy `user-uploads://arrio_logo_base_gradient.png` to `public/favicon.png`
-- The public folder is used because favicons are referenced directly in HTML meta tags
+**1. `src/components/LandingFooter.tsx`**
+- Update the mailto link (line 30)
+- Update the displayed email text (line 33)
 
-**2. Update `index.html`**
-- Add a favicon link tag in the `<head>` section:
-```html
-<link rel="icon" type="image/png" href="/favicon.png">
-```
+**2. `src/components/LandingHero.tsx`**
+- Update the Contact Us button mailto link (line 29)
 
 ### Result
-- The Arrio gradient logo will appear in browser tabs
-- Works across all major browsers
-- No additional loading overhead since it's a static asset
+- The footer will display and link to `david@arrio.ai`
+- The "Contact Us" button in the hero section will open email to `david@arrio.ai`
+- Consistent Arrio branding across all contact points
+
