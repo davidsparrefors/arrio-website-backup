@@ -1,21 +1,18 @@
 
 
-## Update Contact Email to david@arrio.ai
+## Update Meta Title to "Arrio: Software Visibility in the AI Era"
 
 ### What Will Change
-The contact email will be updated from `david@melioconsult.com` to `david@arrio.ai` in two locations on the landing page.
+The page title shown in browser tabs, Google search results, and social media link previews will be updated.
 
 ### Files to Modify
 
-**1. `src/components/LandingFooter.tsx`**
-- Update the mailto link (line 30)
-- Update the displayed email text (line 33)
-
-**2. `src/components/LandingHero.tsx`**
-- Update the Contact Us button mailto link (line 29)
+**`index.html`**
+- Line 7: Update `<title>` tag from "Arrio - Transparent Velocity in the AI Era" to "Arrio: Software Visibility in the AI Era"
+- Line 11: Update `og:title` meta tag to match the new title
 
 ### Result
-- The footer will display and link to `david@arrio.ai`
-- The "Contact Us" button in the hero section will open email to `david@arrio.ai`
-- Consistent Arrio branding across all contact points
+- Browser tab will show "Arrio: Software Visibility in the AI Era"
+- Google search results will display the new title
+- Social media link previews (Facebook, LinkedIn, etc.) will show the updated title
 
