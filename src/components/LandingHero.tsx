@@ -2,44 +2,30 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import WaitlistModal from "./WaitlistModal";
 import heroBg from "@/assets/hero-bg.jpg";
-
 const LandingHero = () => {
   const [waitlistOpen, setWaitlistOpen] = useState(false);
-
-  return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+  return <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
       {/* Background Image */}
-      <div
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-        style={{ backgroundImage: `url(${heroBg})` }}
-      />
+      <div className="absolute inset-0 bg-cover bg-center bg-no-repeat" style={{
+      backgroundImage: `url(${heroBg})`
+    }} />
 
       {/* Overlay */}
       <div className="absolute inset-0 hero-overlay" />
 
       {/* Content */}
       <div className="relative z-10 text-center max-w-5xl mx-auto px-6 py-20">
-        <h1 className="text-4xl md:text-6xl lg:text-7xl font-light text-white text-architectural mb-6 reveal">
-          Transparent Velocity in the AI Era
-        </h1>
+        <h1 className="text-4xl md:text-6xl lg:text-7xl font-light text-white text-architectural mb-6 reveal">Software Visibility in the AI Era</h1>
         <p className="text-lg md:text-xl lg:text-2xl text-white/80 font-light tracking-wide max-w-3xl mx-auto mb-12 reveal-delayed">
           Navigating the Organisational Transformation to AI-Native with Objective Clarity of Software Development
         </p>
 
         {/* CTA Buttons */}
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 reveal-delayed">
-          <Button
-            size="lg"
-            onClick={() => setWaitlistOpen(true)}
-            className="min-w-[200px] bg-arrio-forest hover:bg-arrio-forest/90 text-white font-medium"
-          >
+          <Button size="lg" onClick={() => setWaitlistOpen(true)} className="min-w-[200px] bg-arrio-forest hover:bg-arrio-forest/90 text-white font-medium">
             Join the Waitlist
           </Button>
-          <Button
-            size="lg"
-            asChild
-            className="min-w-[200px] bg-arrio-purple hover:bg-arrio-purple/90 text-white font-medium"
-          >
+          <Button size="lg" asChild className="min-w-[200px] bg-arrio-purple hover:bg-arrio-purple/90 text-white font-medium">
             <a href="mailto:david@melioconsult.com?subject=Arrio%20Inquiry">Contact Us</a>
           </Button>
         </div>
@@ -47,8 +33,6 @@ const LandingHero = () => {
 
       {/* Modals */}
       <WaitlistModal open={waitlistOpen} onOpenChange={setWaitlistOpen} />
-    </section>
-  );
+    </section>;
 };
-
 export default LandingHero;
