@@ -1,40 +1,85 @@
 
 
-## Add Google Analytics 4 Tracking Tag
+## Fix Security Issues
 
-### What Will Change
-The GA4 tracking code will be added to your website to track visitor analytics.
+This plan addresses all security vulnerabilities found in your project.
 
-### File to Modify
+---
 
-**`index.html`**
-- Add the Google tag script immediately after the opening `<head>` tag (line 3)
-- This includes:
-  - The async script loader for gtag.js
-  - The configuration script with your tracking ID (G-95BPQ89DMG)
+### Issue 1: Protect Waitlist Email Addresses (Critical)
 
-### Updated Structure
-The head section will look like this:
-```html
-<head>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-95BPQ89DMG"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-95BPQ89DMG');
-  </script>
-  <meta charset="UTF-8" />
-  ... rest of head content
-</head>
+**Problem:** Anyone can read all email addresses from the waitlist - competitors or spammers could steal your list.
+
+**Solution:** Add a database policy that blocks public read access.
+
+---
+
+### Issue 2: Protect Contact Form Submissions (Critical)
+
+**Problem:** Anyone can read customer names, emails, and private messages submitted through your contact form.
+
+**Solution:** Add a database policy that blocks public read access.
+
+---
+
+### Issue 3: XSS Risk in Blog Content Rendering (Medium)
+
+**Problem:** Blog posts use `dangerouslySetInnerHTML` with manual HTML construction. Currently safe since content is static, but risky if content becomes dynamic.
+
+**Solution:** Replace the manual HTML parsing with `react-markdown`, a safe library that properly renders markdown without XSS risks.
+
+---
+
+### Issue 4: Console Error Logging in Production (Low)
+
+**Problem:** Error details logged to browser console could expose technical information to attackers.
+
+**Solution:** Wrap console.error statements so they only run in development mode.
+
+---
+
+### Technical Details
+
+**Database Changes (SQL Migration):**
+```sql
+-- Block public read access to waitlist_signups
+CREATE POLICY "No public read access to waitlist"
+  ON public.waitlist_signups
+  FOR SELECT
+  USING (false);
+
+-- Block public read access to contact_submissions
+CREATE POLICY "No public read access to contact submissions"
+  ON public.contact_submissions
+  FOR SELECT
+  USING (false);
 ```
 
-### Result
-- GA4 will start tracking all page views on your site
-- Data will appear in your Google Analytics dashboard (usually within 24-48 hours for initial data)
-- Since this is a single-page React app, the basic pageview tracking will work automatically for the initial load
+**Files to Modify:**
 
-### Technical Note
-For a React single-page application, the basic GA4 setup tracks the initial page load. If you later want to track navigation between different routes (like /about, /blog, etc.), additional configuration can be added to track those as virtual pageviews.
+1. **src/pages/BlogPost.tsx**
+   - Install and use `react-markdown` library
+   - Replace `dangerouslySetInnerHTML` with safe markdown rendering
+   - Add custom styling components to match current design
+
+2. **src/components/WaitlistModal.tsx**
+   - Wrap `console.error` in development-only check
+
+3. **src/components/ContactModal.tsx**
+   - Wrap `console.error` in development-only check
+
+4. **src/pages/NotFound.tsx**
+   - Wrap `console.error` in development-only check
+
+**New Dependency:**
+- `react-markdown` - Safe markdown rendering library
+
+---
+
+### After Implementation
+
+- Waitlist emails will be protected from public access
+- Contact form submissions will be protected from public access
+- Blog posts will render safely without XSS risks
+- Error details will only appear in developer console during development
 
