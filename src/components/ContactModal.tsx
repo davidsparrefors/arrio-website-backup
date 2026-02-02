@@ -71,7 +71,9 @@ const ContactModal = ({ open, onOpenChange }: ContactModalProps) => {
       setFormData({ name: "", email: "", message: "" });
       onOpenChange(false);
     } catch (err) {
-      console.error("Contact submission error:", err);
+      if (import.meta.env.DEV) {
+        console.error("Contact submission error:", err);
+      }
       setErrors({ form: "Something went wrong. Please try again." });
     } finally {
       setIsSubmitting(false);
