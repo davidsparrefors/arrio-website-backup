@@ -54,7 +54,9 @@ const WaitlistModal = ({ open, onOpenChange }: WaitlistModalProps) => {
       setEmail("");
       onOpenChange(false);
     } catch (err) {
-      console.error("Waitlist submission error:", err);
+      if (import.meta.env.DEV) {
+        console.error("Waitlist submission error:", err);
+      }
       setError("Something went wrong. Please try again.");
     } finally {
       setIsSubmitting(false);
