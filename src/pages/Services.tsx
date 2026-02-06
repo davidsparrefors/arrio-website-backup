@@ -1,6 +1,8 @@
 import Navigation from "@/components/Navigation";
+import { useCanonical } from "@/hooks/useCanonical";
 
 const Services = () => {
+  useCanonical("/services");
   const services = [
     {
       number: "01",

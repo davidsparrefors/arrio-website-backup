@@ -6,6 +6,7 @@ import project2 from "@/assets/project-2.jpg";
 import project3 from "@/assets/project-3.jpg";
 
 const Work = () => {
+  useCanonical("/work");
   const [activeCategory, setActiveCategory] = useState("ALL");
   const projects = [
     {

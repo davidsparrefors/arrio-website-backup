@@ -6,6 +6,7 @@ import LandingCTA from "@/components/LandingCTA";
 import LandingFooter from "@/components/LandingFooter";
 
 const Index = () => {
+  useCanonical("/");
   return (
     <div className="min-h-screen">
       <LandingNavigation />

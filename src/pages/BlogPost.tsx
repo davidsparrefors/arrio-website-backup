@@ -2,9 +2,11 @@ import { useParams, Link } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
 import Navigation from "@/components/Navigation";
 import { blogPosts } from "@/data/blogPosts";
+import { useCanonical } from "@/hooks/useCanonical";
 
 const BlogPost = () => {
   const { id } = useParams<{ id: string }>();
+  useCanonical(`/blog/${id}`);
   const post = blogPosts.find(p => p.id === id);
 
   if (!post) {

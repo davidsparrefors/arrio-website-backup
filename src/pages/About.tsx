@@ -1,6 +1,8 @@
 import Navigation from "@/components/Navigation";
+import { useCanonical } from "@/hooks/useCanonical";
 
 const About = () => {
+  useCanonical("/about");
   return (
     <div className="min-h-screen">
       <Navigation />
