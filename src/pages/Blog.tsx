@@ -2,8 +2,10 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import Navigation from "@/components/Navigation";
 import { blogPosts } from "@/data/blogPosts";
+import { useCanonical } from "@/hooks/useCanonical";
 
 const Blog = () => {
+  useCanonical("/blog");
   const [activeCategory, setActiveCategory] = useState("ALL");
   
   const categories = ["ALL", "SUSTAINABILITY", "DESIGN", "URBAN PLANNING"];
