@@ -1,0 +1,33 @@
+<svg width="91" height="89" viewBox="0 0 91 89" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_15_404)">
+<path d="M59.1469 53.2952L28.8752 2.74348C67.2923 -8.9353 84.9204 19.5136 88.9323 35.1979L59.1469 53.2952Z" fill="url(#paint0_radial_15_404)"/>
+<path d="M31.7498 52.5586L90.9997 51.8178C81.9838 90.6739 48.3421 91.6004 32.6494 87.2064L31.7498 52.5586Z" fill="url(#paint1_radial_15_404)"/>
+<path d="M46.2902 29.3094L17.312 80.6019C-12.0869 53.4246 3.92434 24.0491 15.6051 12.7588L46.2902 29.3094Z" fill="url(#paint2_radial_15_404)"/>
+</g>
+<defs>
+<radialGradient id="paint0_radial_15_404" cx="0" cy="0" r="1" gradientTransform="matrix(-90.5541 88.2145 -72.8175 -727.287 90.9998 0.50518)" gradientUnits="userSpaceOnUse">
+<stop stop-color="#B4DAC3"/>
+<stop offset="0.25" stop-color="#39977F"/>
+<stop offset="0.5" stop-color="#045695"/>
+<stop offset="0.75" stop-color="#3D276F"/>
+<stop offset="1" stop-color="#1D1640"/>
+</radialGradient>
+<radialGradient id="paint1_radial_15_404" cx="0" cy="0" r="1" gradientTransform="matrix(-90.5541 88.2145 -72.8175 -727.287 90.9998 0.50518)" gradientUnits="userSpaceOnUse">
+<stop stop-color="#B4DAC3"/>
+<stop offset="0.25" stop-color="#39977F"/>
+<stop offset="0.5" stop-color="#045695"/>
+<stop offset="0.75" stop-color="#3D276F"/>
+<stop offset="1" stop-color="#1D1640"/>
+</radialGradient>
+<radialGradient id="paint2_radial_15_404" cx="0" cy="0" r="1" gradientTransform="matrix(-90.5541 88.2145 -72.8175 -727.287 90.9998 0.50518)" gradientUnits="userSpaceOnUse">
+<stop stop-color="#B4DAC3"/>
+<stop offset="0.25" stop-color="#39977F"/>
+<stop offset="0.5" stop-color="#045695"/>
+<stop offset="0.75" stop-color="#3D276F"/>
+<stop offset="1" stop-color="#1D1640"/>
+</radialGradient>
+<clipPath id="clip0_15_404">
+<rect width="91" height="89" fill="white"/>
+</clipPath>
+</defs>
+</svg>
