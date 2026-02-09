@@ -1,47 +1,21 @@
 
 
-## SEO Fixes: Sitemap, Robots.txt, and Canonical Tags
+## Fix Favicon for Google Search Results
 
-### 1. Create XML Sitemap (`public/sitemap.xml`)
+Google requires favicons to be at least 48x48 pixels and prefers certain formats. The fix involves:
 
-A static XML sitemap listing all public routes with `https://arrio.ai` as the base URL:
+### Changes
 
-- `https://arrio.ai/`
-- `https://arrio.ai/work`
-- `https://arrio.ai/services`
-- `https://arrio.ai/about`
-- `https://arrio.ai/contact`
-- `https://arrio.ai/blog`
-- `https://arrio.ai/blog/sustainable-architecture-future`
-- `https://arrio.ai/blog/minimalism-modern-living`
-- `https://arrio.ai/blog/urban-planning-community-spaces`
+1. **Copy the uploaded SVG logo to `public/favicon.svg`** -- SVG favicons are sharp at any size and well-supported by modern browsers and Google.
 
-### 2. Update `public/robots.txt`
+2. **Update `index.html`** -- Add the SVG favicon link alongside the existing PNG one:
+   ```html
+   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+   <link rel="icon" type="image/png" href="/favicon.png">
+   ```
+   Browsers that support SVG will use it; others fall back to PNG.
 
-Add a `Sitemap` directive at the bottom:
+### Important Note
 
-```
-Sitemap: https://arrio.ai/sitemap.xml
-```
+After publishing, it can take **days to weeks** for Google to recrawl and update the favicon in search results. You can request a re-index via Google Search Console to speed this up.
 
-### 3. Add Dynamic Canonical Tags
-
-Create a small `useCanonical` hook that sets a `<link rel="canonical" href="https://arrio.ai/...">` tag in the document head based on the current route. This hook will be called in each page component (Index, Work, Services, About, Contact, Blog, BlogPost).
-
-### Technical Details
-
-**New files:**
-- `public/sitemap.xml` -- static XML sitemap
-- `src/hooks/useCanonical.ts` -- hook that updates `<link rel="canonical">` in `<head>`
-
-**Modified files:**
-- `public/robots.txt` -- add sitemap directive
-- `src/pages/Index.tsx` -- add `useCanonical("/")`
-- `src/pages/Work.tsx` -- add `useCanonical("/work")`
-- `src/pages/Services.tsx` -- add `useCanonical("/services")`
-- `src/pages/About.tsx` -- add `useCanonical("/about")`
-- `src/pages/Contact.tsx` -- add `useCanonical("/contact")`
-- `src/pages/Blog.tsx` -- add `useCanonical("/blog")`
-- `src/pages/BlogPost.tsx` -- add `useCanonical(\`/blog/${id}\`)`
-
-**Note:** When new blog posts are added in the future, the sitemap will need to be updated manually since it's a static file. If blog content becomes dynamic (from a database), the sitemap could be generated via a backend function instead.
