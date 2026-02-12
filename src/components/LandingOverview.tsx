@@ -9,6 +9,10 @@ const LandingOverview = () => {
       description: "Transparency to audit outsourced partners and ensure third-party spend translates into high-value results rather than just billable hours."
     },
     {
+      title: "For M&A & Technical Due Diligence",
+      description: "Audit-grade diligence to unmask hidden technical debt and ensure software assets represent genuine value rather than subjective management claims."
+    },
+    {
       title: "For AI-Native Transformation",
       description: "Navigate the transition to AI-native development and effectively decouple headcount from revenue growth with verifiable productivity baselines."
     }
