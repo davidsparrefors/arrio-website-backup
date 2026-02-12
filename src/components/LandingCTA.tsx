@@ -8,8 +8,8 @@ const LandingCTA = () => {
           See It In Action
         </h2>
         <p className="text-lg md:text-xl text-white/80 mb-10 max-w-2xl mx-auto leading-relaxed">
-          Request a proof-of-concept analysis of your codebase and discover
-          what objective clarity looks like for your organization.
+          Request a proof-of-value analysis of your software development organisation and discover
+          what objective clarity looks like for you.
         </p>
         <Button
           asChild
