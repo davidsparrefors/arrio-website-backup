@@ -9,7 +9,7 @@ const LandingCTA = () => {
         </h2>
         <p className="text-lg md:text-xl text-white/80 mb-10 max-w-2xl mx-auto leading-relaxed">
           Request a proof-of-concept analysis of your codebase and discover
-          what objective value looks like for your organization.
+          what objective clarity looks like for your organization.
         </p>
         <Button
           asChild
