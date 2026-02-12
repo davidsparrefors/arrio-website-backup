@@ -1,14 +1,11 @@
-import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import WaitlistModal from "./WaitlistModal";
 import heroBg from "@/assets/hero-bg.jpg";
+
 const LandingHero = () => {
-  const [waitlistOpen, setWaitlistOpen] = useState(false);
-  return <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+  return (
+    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
       {/* Background Image */}
-      <div className="absolute inset-0 bg-cover bg-center bg-no-repeat" style={{
-      backgroundImage: `url(${heroBg})`
-    }} />
+      <div className="absolute inset-0 bg-cover bg-center bg-no-repeat" style={{ backgroundImage: `url(${heroBg})` }} />
 
       {/* Overlay */}
       <div className="absolute inset-0 hero-overlay" />
@@ -20,19 +17,15 @@ const LandingHero = () => {
           Navigating the Organisational Transformation to AI-Native with Objective Clarity of Software Development
         </p>
 
-        {/* CTA Buttons */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 reveal-delayed">
-          <Button size="lg" onClick={() => setWaitlistOpen(true)} className="min-w-[200px] bg-arrio-forest hover:bg-arrio-forest/90 text-white font-medium">
-            Join the Waitlist
-          </Button>
-          <Button size="lg" asChild className="min-w-[200px] bg-arrio-purple hover:bg-arrio-purple/90 text-white font-medium">
+        {/* CTA Button */}
+        <div className="flex items-center justify-center reveal-delayed">
+          <Button size="lg" asChild className="min-w-[200px] bg-arrio-forest hover:bg-arrio-forest/90 text-white font-medium">
             <a href="mailto:david@arrio.ai?subject=Arrio%20Inquiry">Contact Us</a>
           </Button>
         </div>
       </div>
-
-      {/* Modals */}
-      <WaitlistModal open={waitlistOpen} onOpenChange={setWaitlistOpen} />
-    </section>;
+    </section>
+  );
 };
+
 export default LandingHero;
