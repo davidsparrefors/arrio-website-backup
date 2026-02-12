@@ -2,7 +2,7 @@ import { Button } from "@/components/ui/button";
 
 const LandingCTA = () => {
   return (
-    <section className="py-24 md:py-32 relative overflow-hidden" style={{ background: 'linear-gradient(to bottom right, #39977f 10%, #045695 35%, #1d1640 60%)' }}>
+    <section className="py-24 md:py-32 relative overflow-hidden" style={{ background: 'radial-gradient(circle at 30% 40%, #39977f 0%, #045695 35%, #1d1640 65%)' }}>
       <div className="container mx-auto px-6 max-w-4xl text-center">
         <h2 className="text-3xl md:text-4xl lg:text-5xl font-light text-white mb-6 leading-tight">
           See It In Action
