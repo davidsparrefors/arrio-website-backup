@@ -1,0 +1,34 @@
+# Arrio
+
+> Software Visibility in the AI Era
+
+## About
+
+Arrio is a code-first software analytics consultancy for enterprise. We help organisations navigate the transformation to AI-native by shifting from subjective "coder-first" tracking to standardised "code-first" analysis. Our approach provides objective clarity into software development performance, quality, and risk.
+
+## Who We Serve
+
+- C-Level Executives seeking objective software development insights
+- Procurement Teams evaluating software vendors and partners
+- M&A and Technical Due Diligence teams assessing code assets
+- AI-Native Transformation leaders modernising development organisations
+
+## Core Offering
+
+Proof-of-value analysis of your software development organisation. We analyse your codebase and development processes to deliver objective, data-driven insights — replacing subjective opinion with standardised measurement.
+
+## Contact
+
+- Email: david@arrio.ai
+- LinkedIn: https://www.linkedin.com/company/arrio-ai
+
+## Key Pages
+
+- Homepage: https://arrio.ai
+- Services: https://arrio.ai/services
+- Work: https://arrio.ai/work
+- About: https://arrio.ai/about
+- Blog: https://arrio.ai/blog
+- Contact: https://arrio.ai/contact
+- Privacy Policy: https://arrio.ai/privacy
+- Terms of Service: https://arrio.ai/terms
