@@ -6,7 +6,7 @@ const LandingFooter = () => {
   return (
     <footer className="py-16 bg-arrio-base-purple">
       <div className="container mx-auto px-6 max-w-7xl">
-        <div className="grid md:grid-cols-3 gap-12 md:gap-8">
+        <div className="grid md:grid-cols-4 gap-12 md:gap-8">
           {/* Brand Column */}
           <div>
             <img 
@@ -45,6 +45,19 @@ const LandingFooter = () => {
             >
               LinkedIn
             </a>
+          </div>
+
+          {/* Legal Column */}
+          <div>
+            <h4 className="text-white font-medium mb-4">Legal</h4>
+            <div className="flex flex-col gap-2">
+              <a href="/privacy" className="text-arrio-sage hover:text-white transition-colors text-sm">
+                Privacy Policy
+              </a>
+              <a href="/terms" className="text-arrio-sage hover:text-white transition-colors text-sm">
+                Terms of Service
+              </a>
+            </div>
           </div>
         </div>
       </div>
