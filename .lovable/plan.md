@@ -1,68 +1,62 @@
 
 
-## Add Privacy Policy, Terms of Service, and Cookie Consent Banner
+## WCAG 2.2 Accessibility Improvements
 
-### Why this is needed
+### Issues Found and Fixes
 
-Google Analytics (GA4) and Microsoft Clarity both set cookies and collect personal data (IP addresses, device info, browsing behavior, session recordings). Under GDPR, ePrivacy, and similar regulations, you must:
+#### 1. Missing `lang` attribute on `<html>` (WCAG 3.1.1 - Level A)
+- Already present in `index.html` -- no change needed.
 
-1. Disclose what data you collect and why (Privacy Policy)
-2. Set terms of use for the website (Terms of Service)
-3. Get consent before setting non-essential cookies (Cookie Consent Banner)
+#### 2. Missing skip navigation link (WCAG 2.4.1 - Level A)
+- Screen reader and keyboard users currently have no way to skip past the navigation to main content. Add a visually-hidden "Skip to main content" link at the top of the page.
+- Add to `LandingNavigation.tsx` and ensure `<main>` tags have `id="main-content"`.
 
-### What will be added
+#### 3. Landmark roles and `<main>` tags (WCAG 1.3.1 - Level A)
+- `Index.tsx` and `NotFound.tsx` are missing `<main>` landmarks. The legal pages already have them.
+- Add `<main>` wrapper and `id="main-content"` to all pages.
 
-#### 1. Privacy Policy page (`src/pages/PrivacyPolicy.tsx`)
+#### 4. Navigation has no accessible label (WCAG 1.3.1)
+- The `<nav>` in `LandingNavigation.tsx` has no `aria-label`. Add `aria-label="Main navigation"`.
 
-A standalone page at `/privacy` covering:
-- What personal data is collected (name, email via contact form; analytics data via GA4 and Clarity)
-- How cookies are used, specifically mentioning Google Analytics (GA4, ID: G-95BPQ89DMG) and Microsoft Clarity
-- Data retention and sharing practices
-- User rights (access, deletion, opt-out)
-- Contact information (david@arrio.ai)
+#### 5. Hero background image has no accessible alternative (WCAG 1.1.1 - Level A)
+- The hero background is decorative, so it should have `role="presentation"` or `aria-hidden="true"` on its container div.
 
-#### 2. Terms of Service page (`src/pages/TermsOfService.tsx`)
+#### 6. Cookie consent banner accessibility (WCAG 4.1.2 / 2.4.3)
+- Missing `role="dialog"` and `aria-label` on the banner.
+- Missing focus management -- when the banner appears, focus should move to it so keyboard users are aware of it.
 
-A standalone page at `/terms` covering:
-- Acceptance of terms
-- Use of the website
-- Intellectual property
-- Limitation of liability
-- Governing law placeholder
+#### 7. Color contrast issues (WCAG 1.4.3 - Level AA)
+- `text-white/80` on the hero overlay and CTA section may fail the 4.5:1 contrast ratio. Change to `text-white/90` for body text.
+- `text-white/60` on footer and the "Decline" button is too low contrast. Change to `text-white/70` minimum.
+- `text-white/40` copyright text fails badly. Change to `text-white/60`.
 
-#### 3. Cookie Consent Banner (`src/components/CookieConsent.tsx`)
+#### 8. Focus indicators (WCAG 2.4.7 - Level AA)
+- Links in the footer and legal pages rely on default browser focus, which can be invisible. Add a visible `focus-visible:outline` or `focus-visible:ring` utility to interactive elements.
 
-A bottom-of-screen banner that:
-- Appears on first visit (stored in localStorage)
-- Explains cookies are used for analytics
-- Offers "Accept" and "Decline" buttons
-- When declined, prevents GA4 and Clarity scripts from running (by disabling them)
-- Styled consistently with Arrio brand colors (base-purple background, sage accents)
+#### 9. Error messages not linked to inputs (WCAG 1.3.1 / 3.3.1)
+- In `ContactModal.tsx`, validation error messages are not associated with their inputs via `aria-describedby`. Add `aria-describedby` pointing to error message IDs, and `aria-invalid="true"` when fields have errors.
 
-#### 4. Footer links
+#### 10. `prefers-reduced-motion` for animations (WCAG 2.3.3 - Level AAA)
+- The `reveal` and `reveal-delayed` CSS animations do not respect `prefers-reduced-motion`. Add a media query to disable them.
 
-Update `src/components/LandingFooter.tsx` to add a "Legal" column with links to `/privacy` and `/terms`.
+#### 11. Footer links missing accessible context
+- "LinkedIn" link opens in a new tab but has no indication. Add `aria-label` or visible text like "(opens in new tab)".
 
-#### 5. Routes
+---
 
-Update `src/App.tsx` to add routes for `/privacy` and `/terms`.
-
-### Technical details
-
-**Files to create:**
-- `src/pages/PrivacyPolicy.tsx` -- full policy page with LandingNavigation and LandingFooter
-- `src/pages/TermsOfService.tsx` -- full terms page with LandingNavigation and LandingFooter
-- `src/components/CookieConsent.tsx` -- consent banner component
+### Technical Details
 
 **Files to modify:**
-- `src/App.tsx` -- add two new routes
-- `src/components/LandingFooter.tsx` -- add Legal column with Privacy and Terms links
-- `index.html` -- wrap GA4 and Clarity scripts so they only fire when consent is given (check localStorage for consent state, default to not loading until accepted)
 
-**Cookie consent logic:**
-- On page load, check `localStorage.getItem("cookie-consent")`
-- If `"accepted"`: load GA4 and Clarity scripts dynamically
-- If `"declined"` or not set: do not load tracking scripts
-- The banner shows only when no choice has been made yet
-- Accept/Decline buttons set the localStorage value and load/block scripts accordingly
+| File | Changes |
+|---|---|
+| `src/components/LandingNavigation.tsx` | Add skip-nav link, `aria-label` on `<nav>`, make logo a link to home |
+| `src/pages/Index.tsx` | Wrap content in `<main id="main-content">` |
+| `src/pages/NotFound.tsx` | Add `<main>` landmark |
+| `src/components/LandingHero.tsx` | `aria-hidden="true"` on decorative background div, improve contrast on subtitle text |
+| `src/components/LandingCTA.tsx` | Improve text contrast |
+| `src/components/LandingFooter.tsx` | Improve contrast on muted text, add "(opens in new tab)" indicator on external links, add `aria-label` on `<footer>` |
+| `src/components/CookieConsent.tsx` | Add `role="dialog"`, `aria-label`, `aria-live="polite"`, focus management |
+| `src/components/ContactModal.tsx` | Add `aria-describedby` and `aria-invalid` to form fields with errors |
+| `src/index.css` | Add `prefers-reduced-motion` media query to disable reveal animations |
 
