@@ -1,12 +1,16 @@
 import { useState } from "react";
 import Navigation from "@/components/Navigation";
-import { useCanonical } from "@/hooks/useCanonical";
+import { usePageMeta } from "@/hooks/usePageMeta";
 import project1 from "@/assets/project-1.jpg";
 import project2 from "@/assets/project-2.jpg";
 import project3 from "@/assets/project-3.jpg";
 
 const Work = () => {
-  useCanonical("/work");
+  usePageMeta({
+    path: "/work",
+    title: "Our Work - Arrio",
+    description: "A curated selection of architectural projects, each telling a unique story through thoughtful design and meticulous attention to detail.",
+  });
   const [activeCategory, setActiveCategory] = useState("ALL");
   const projects = [
     {
@@ -131,6 +135,10 @@ const Work = () => {
                     <img 
                       src={project.image} 
                       alt={project.title}
+                      loading="lazy"
+                      decoding="async"
+                      width={800}
+                      height={600}
                       className="w-full h-[60vh] object-cover transition-transform duration-700 group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />

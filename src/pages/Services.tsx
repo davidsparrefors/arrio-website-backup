@@ -1,8 +1,12 @@
 import Navigation from "@/components/Navigation";
-import { useCanonical } from "@/hooks/useCanonical";
+import { usePageMeta } from "@/hooks/usePageMeta";
 
 const Services = () => {
-  useCanonical("/services");
+  usePageMeta({
+    path: "/services",
+    title: "Services - Arrio",
+    description: "Our range of services including residential, commercial, renovation, and consultation for architectural solutions.",
+  });
   const services = [
     {
       number: "01",

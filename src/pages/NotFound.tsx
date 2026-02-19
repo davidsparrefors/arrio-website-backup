@@ -1,8 +1,16 @@
 import { useLocation } from "react-router-dom";
 import { useEffect } from "react";
+import { usePageMeta } from "@/hooks/usePageMeta";
 
 const NotFound = () => {
   const location = useLocation();
+
+  usePageMeta({
+    path: location.pathname,
+    title: "Page Not Found - Arrio",
+    description: "The page you're looking for could not be found. Return to the Arrio homepage.",
+    noindex: true,
+  });
 
   useEffect(() => {
     if (import.meta.env.DEV) {

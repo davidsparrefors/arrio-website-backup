@@ -1,8 +1,14 @@
 import LandingNavigation from "@/components/LandingNavigation";
 import LandingFooter from "@/components/LandingFooter";
 import { Link } from "react-router-dom";
+import { usePageMeta } from "@/hooks/usePageMeta";
 
 const PrivacyPolicy = () => {
+  usePageMeta({
+    path: "/privacy",
+    title: "Privacy Policy - Arrio",
+    description: "How Arrio collects, uses, and protects your personal data. Covers analytics, cookies, and your rights under GDPR.",
+  });
   return (
     <div className="min-h-screen bg-background">
       <LandingNavigation />
