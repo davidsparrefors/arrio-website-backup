@@ -1,8 +1,12 @@
 import Navigation from "@/components/Navigation";
-import { useCanonical } from "@/hooks/useCanonical";
+import { usePageMeta } from "@/hooks/usePageMeta";
 
 const Contact = () => {
-  useCanonical("/contact");
+  usePageMeta({
+    path: "/contact",
+    title: "Contact - Arrio",
+    description: "Get in touch with Arrio. Reach out to discuss your architectural vision and how we can bring it to life.",
+  });
   return (
     <div className="min-h-screen">
       <Navigation />

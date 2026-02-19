@@ -2,10 +2,14 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import Navigation from "@/components/Navigation";
 import { blogPosts } from "@/data/blogPosts";
-import { useCanonical } from "@/hooks/useCanonical";
+import { usePageMeta } from "@/hooks/usePageMeta";
 
 const Blog = () => {
-  useCanonical("/blog");
+  usePageMeta({
+    path: "/blog",
+    title: "Insights - Arrio",
+    description: "Exploring the intersection of architecture, design, and human experience through thoughtful analysis and contemporary perspectives.",
+  });
   const [activeCategory, setActiveCategory] = useState("ALL");
   
   const categories = ["ALL", "SUSTAINABILITY", "DESIGN", "URBAN PLANNING"];
@@ -75,6 +79,10 @@ const Blog = () => {
                       <img 
                         src={post.image} 
                         alt={post.title}
+                        loading="lazy"
+                        decoding="async"
+                        width={600}
+                        height={256}
                         className="w-full h-64 object-cover transition-transform duration-700 group-hover:scale-105"
                       />
                       <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />

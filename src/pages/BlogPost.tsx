@@ -2,12 +2,17 @@ import { useParams, Link } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
 import Navigation from "@/components/Navigation";
 import { blogPosts } from "@/data/blogPosts";
-import { useCanonical } from "@/hooks/useCanonical";
+import { usePageMeta } from "@/hooks/usePageMeta";
 
 const BlogPost = () => {
   const { id } = useParams<{ id: string }>();
-  useCanonical(`/blog/${id}`);
   const post = blogPosts.find(p => p.id === id);
+
+  usePageMeta({
+    path: `/blog/${id}`,
+    title: post ? `${post.title} - Arrio` : "Post Not Found - Arrio",
+    description: post?.excerpt ?? "The blog post you're looking for could not be found.",
+  });
 
   if (!post) {
     return (
@@ -73,6 +78,10 @@ const BlogPost = () => {
               <img 
                 src={post.image} 
                 alt={post.title}
+                loading="eager"
+                decoding="async"
+                width={800}
+                height={384}
                 className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
               />
             </div>
@@ -129,9 +138,13 @@ const BlogPost = () => {
                   .map(relatedPost => (
                     <Link key={relatedPost.id} to={`/blog/${relatedPost.id}`} className="group">
                       <div className="w-full h-48 mb-4 overflow-hidden">
-                        <img 
+                      <img 
                           src={relatedPost.image} 
                           alt={relatedPost.title}
+                          loading="lazy"
+                          decoding="async"
+                          width={600}
+                          height={192}
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                         />
                       </div>

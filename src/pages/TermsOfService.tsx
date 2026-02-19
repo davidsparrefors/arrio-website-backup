@@ -1,8 +1,14 @@
 import LandingNavigation from "@/components/LandingNavigation";
 import LandingFooter from "@/components/LandingFooter";
 import { Link } from "react-router-dom";
+import { usePageMeta } from "@/hooks/usePageMeta";
 
 const TermsOfService = () => {
+  usePageMeta({
+    path: "/terms",
+    title: "Terms of Service - Arrio",
+    description: "Terms governing use of the Arrio website. Covers intellectual property, disclaimers, and governing law.",
+  });
   return (
     <div className="min-h-screen bg-background">
       <LandingNavigation />
