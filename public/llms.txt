@@ -25,10 +25,5 @@ Proof-of-value analysis of your software development organisation. We analyse yo
 ## Key Pages
 
 - Homepage: https://arrio.ai
-- Services: https://arrio.ai/services
-- Work: https://arrio.ai/work
-- About: https://arrio.ai/about
-- Blog: https://arrio.ai/blog
-- Contact: https://arrio.ai/contact
 - Privacy Policy: https://arrio.ai/privacy
 - Terms of Service: https://arrio.ai/terms
