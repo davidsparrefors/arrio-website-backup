@@ -10,7 +10,11 @@ import About from "./pages/About";
 import Contact from "./pages/Contact";
 import Blog from "./pages/Blog";
 import BlogPost from "./pages/BlogPost";
+import PrivacyPolicy from "./pages/PrivacyPolicy";
+import TermsOfService from "./pages/TermsOfService";
 import NotFound from "./pages/NotFound";
+import CookieConsent from "./components/CookieConsent";
+import { initConsentedTracking } from "./components/CookieConsent";
 
 const queryClient = new QueryClient();
 

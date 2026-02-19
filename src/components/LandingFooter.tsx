@@ -46,6 +46,19 @@ const LandingFooter = () => {
               LinkedIn
             </a>
           </div>
+
+          {/* Legal Column */}
+          <div>
+            <h4 className="text-white font-medium mb-4">Legal</h4>
+            <div className="flex flex-col gap-2">
+              <a href="/privacy" className="text-arrio-sage hover:text-white transition-colors text-sm">
+                Privacy Policy
+              </a>
+              <a href="/terms" className="text-arrio-sage hover:text-white transition-colors text-sm">
+                Terms of Service
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </footer>
