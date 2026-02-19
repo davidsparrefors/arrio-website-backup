@@ -6,7 +6,7 @@ const LandingFooter = () => {
   return (
     <footer className="py-16 bg-arrio-base-purple">
       <div className="container mx-auto px-6 max-w-7xl">
-        <div className="grid md:grid-cols-3 gap-12 md:gap-8">
+        <div className="grid md:grid-cols-4 gap-12 md:gap-8">
           {/* Brand Column */}
           <div>
             <img 
