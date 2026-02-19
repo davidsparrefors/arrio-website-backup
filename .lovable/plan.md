@@ -1,62 +1,94 @@
 
 
-## WCAG 2.2 Accessibility Improvements
+## SEO Indexing and Performance Improvements
 
-### Issues Found and Fixes
+### Current State
 
-#### 1. Missing `lang` attribute on `<html>` (WCAG 3.1.1 - Level A)
-- Already present in `index.html` -- no change needed.
+The site has a solid foundation: canonical URLs on every page, a sitemap, and robots.txt. However, several gaps hurt indexing and Core Web Vitals scores.
 
-#### 2. Missing skip navigation link (WCAG 2.4.1 - Level A)
-- Screen reader and keyboard users currently have no way to skip past the navigation to main content. Add a visually-hidden "Skip to main content" link at the top of the page.
-- Add to `LandingNavigation.tsx` and ensure `<main>` tags have `id="main-content"`.
+### Issues Found
 
-#### 3. Landmark roles and `<main>` tags (WCAG 1.3.1 - Level A)
-- `Index.tsx` and `NotFound.tsx` are missing `<main>` landmarks. The legal pages already have them.
-- Add `<main>` wrapper and `id="main-content"` to all pages.
+**Indexing problems:**
+1. Every page serves the same `<title>` and `<meta description>` from `index.html` -- Google sees duplicate metadata across all routes
+2. Sitemap is missing `/privacy` and `/terms` pages
+3. Sitemap has no `<lastmod>`, `<changefreq>`, or `<priority>` hints
+4. OG image uses a relative path (`/og-image.png`) instead of an absolute URL -- social crawlers may not resolve it
+5. No `og:url` meta tag
+6. No structured data (JSON-LD) for Organization or WebSite schema -- misses rich result opportunities and knowledge panel eligibility
 
-#### 4. Navigation has no accessible label (WCAG 1.3.1)
-- The `<nav>` in `LandingNavigation.tsx` has no `aria-label`. Add `aria-label="Main navigation"`.
+**Performance problems (Core Web Vitals / Page Experience):**
+7. Hero and blog images have no `loading="lazy"` attribute -- all images load eagerly even below the fold
+8. Images have no explicit `width`/`height` attributes -- causes Cumulative Layout Shift (CLS)
+9. No `<link rel="preconnect">` for Google Analytics or Clarity domains (loaded after consent, but when they do load, the connection handshake adds latency)
 
-#### 5. Hero background image has no accessible alternative (WCAG 1.1.1 - Level A)
-- The hero background is decorative, so it should have `role="presentation"` or `aria-hidden="true"` on its container div.
+---
 
-#### 6. Cookie consent banner accessibility (WCAG 4.1.2 / 2.4.3)
-- Missing `role="dialog"` and `aria-label` on the banner.
-- Missing focus management -- when the banner appears, focus should move to it so keyboard users are aware of it.
+### Plan
 
-#### 7. Color contrast issues (WCAG 1.4.3 - Level AA)
-- `text-white/80` on the hero overlay and CTA section may fail the 4.5:1 contrast ratio. Change to `text-white/90` for body text.
-- `text-white/60` on footer and the "Decline" button is too low contrast. Change to `text-white/70` minimum.
-- `text-white/40` copyright text fails badly. Change to `text-white/60`.
+#### 1. Create a `usePageMeta` hook
+A new hook (`src/hooks/usePageMeta.ts`) that dynamically sets per-page `<title>`, `<meta name="description">`, `og:title`, `og:description`, and `og:url` in the document head. This replaces the current `useCanonical` hook (which only sets the canonical link) with a more complete solution that still includes canonical URL management.
 
-#### 8. Focus indicators (WCAG 2.4.7 - Level AA)
-- Links in the footer and legal pages rely on default browser focus, which can be invisible. Add a visible `focus-visible:outline` or `focus-visible:ring` utility to interactive elements.
+#### 2. Add per-page metadata to every route
+Each page component will call `usePageMeta` with its specific title and description:
 
-#### 9. Error messages not linked to inputs (WCAG 1.3.1 / 3.3.1)
-- In `ContactModal.tsx`, validation error messages are not associated with their inputs via `aria-describedby`. Add `aria-describedby` pointing to error message IDs, and `aria-invalid="true"` when fields have errors.
+| Page | Title | Description (abbreviated) |
+|---|---|---|
+| `/` | Arrio: Software Visibility in the AI Era | Navigating the Organisational Transformation... |
+| `/work` | Our Work - Arrio | A curated selection of projects... |
+| `/services` | Services - Arrio | Our range of services... |
+| `/about` | About - Arrio | Learn about the team... |
+| `/contact` | Contact - Arrio | Get in touch with Arrio... |
+| `/blog` | Insights - Arrio | Architecture, design, and experience... |
+| `/blog/:id` | [Post Title] - Arrio | [Post excerpt] |
+| `/privacy` | Privacy Policy - Arrio | How Arrio collects and uses data... |
+| `/terms` | Terms of Service - Arrio | Terms governing use of arrio.ai... |
+| `404` | Page Not Found - Arrio | The page you're looking for... |
 
-#### 10. `prefers-reduced-motion` for animations (WCAG 2.3.3 - Level AAA)
-- The `reveal` and `reveal-delayed` CSS animations do not respect `prefers-reduced-motion`. Add a media query to disable them.
+#### 3. Fix OG image URLs
+Change `content="/og-image.png"` to `content="https://arrio.ai/og-image.png"` in `index.html`, and add `og:url` meta tag.
 
-#### 11. Footer links missing accessible context
-- "LinkedIn" link opens in a new tab but has no indication. Add `aria-label` or visible text like "(opens in new tab)".
+#### 4. Update sitemap
+Add `/privacy` and `/terms` URLs. Add `<lastmod>` dates and `<priority>` values (homepage 1.0, main pages 0.8, blog posts 0.6, legal pages 0.3).
+
+#### 5. Add JSON-LD structured data
+Add an `Organization` and `WebSite` schema script to `index.html`:
+- Organization: name, url, logo, contactPoint, sameAs (LinkedIn)
+- WebSite: name, url
+
+#### 6. Image performance optimizations
+- Add `loading="lazy"` to all below-the-fold images (blog grids, project grids, blog post images)
+- Keep hero image eager (it's above the fold)
+- Add explicit `width` and `height` attributes where possible to prevent CLS
+- Add `decoding="async"` to offscreen images
+
+#### 7. Add preconnect hints
+Add `<link rel="preconnect">` for `https://www.googletagmanager.com` and `https://www.clarity.ms` in `index.html` so that when consent is given, the TLS handshake is already done.
 
 ---
 
 ### Technical Details
 
-**Files to modify:**
+**Files to create:**
+- `src/hooks/usePageMeta.ts` -- new hook replacing `useCanonical`, sets title, description, canonical, og:title, og:description, og:url
 
-| File | Changes |
-|---|---|
-| `src/components/LandingNavigation.tsx` | Add skip-nav link, `aria-label` on `<nav>`, make logo a link to home |
-| `src/pages/Index.tsx` | Wrap content in `<main id="main-content">` |
-| `src/pages/NotFound.tsx` | Add `<main>` landmark |
-| `src/components/LandingHero.tsx` | `aria-hidden="true"` on decorative background div, improve contrast on subtitle text |
-| `src/components/LandingCTA.tsx` | Improve text contrast |
-| `src/components/LandingFooter.tsx` | Improve contrast on muted text, add "(opens in new tab)" indicator on external links, add `aria-label` on `<footer>` |
-| `src/components/CookieConsent.tsx` | Add `role="dialog"`, `aria-label`, `aria-live="polite"`, focus management |
-| `src/components/ContactModal.tsx` | Add `aria-describedby` and `aria-invalid` to form fields with errors |
-| `src/index.css` | Add `prefers-reduced-motion` media query to disable reveal animations |
+**Files to modify:**
+- `index.html` -- absolute OG image URL, og:url tag, JSON-LD script, preconnect hints
+- `public/sitemap.xml` -- add missing pages, lastmod, priority
+- `src/pages/Index.tsx` -- switch to `usePageMeta`
+- `src/pages/Work.tsx` -- switch to `usePageMeta`
+- `src/pages/Services.tsx` -- switch to `usePageMeta`
+- `src/pages/About.tsx` -- switch to `usePageMeta`
+- `src/pages/Contact.tsx` -- switch to `usePageMeta`
+- `src/pages/Blog.tsx` -- switch to `usePageMeta`
+- `src/pages/BlogPost.tsx` -- switch to `usePageMeta` with dynamic post title/description
+- `src/pages/PrivacyPolicy.tsx` -- add `usePageMeta`
+- `src/pages/TermsOfService.tsx` -- add `usePageMeta`
+- `src/pages/NotFound.tsx` -- add `usePageMeta` (with noindex meta)
+- `src/components/LandingHero.tsx` -- add `decoding="async"` to hero background
+- `src/pages/Work.tsx` -- add `loading="lazy"` and dimensions to project images
+- `src/pages/Blog.tsx` -- add `loading="lazy"` and dimensions to blog images
+- `src/pages/BlogPost.tsx` -- add `loading="lazy"` to related post images
+
+**File to delete (optional):**
+- `src/hooks/useCanonical.ts` -- replaced by `usePageMeta`
 
