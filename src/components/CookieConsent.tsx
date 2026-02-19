@@ -73,7 +73,7 @@ const CookieConsent = () => {
       <div className="container mx-auto max-w-3xl">
         <div className="bg-arrio-base-purple rounded-lg p-5 md:p-6 shadow-architectural flex flex-col md:flex-row items-start md:items-center gap-4">
           <p className="text-white/80 text-sm flex-1">
-            We use cookies for analytics (Google Analytics &amp; Microsoft Clarity) to improve your experience.{" "}
+            We use cookies for analytics to improve your experience.{" "}
             <Link to="/privacy" className="text-arrio-sage hover:text-white underline">
               Learn more
             </Link>
