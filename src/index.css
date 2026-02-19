@@ -157,3 +157,12 @@
     }
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal-delayed {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

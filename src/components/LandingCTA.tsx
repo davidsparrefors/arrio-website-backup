@@ -7,7 +7,7 @@ const LandingCTA = () => {
         <h2 className="text-3xl md:text-4xl lg:text-5xl font-light text-white mb-6 leading-tight">
           See It In Action
         </h2>
-        <p className="text-lg md:text-xl text-white/80 mb-10 max-w-2xl mx-auto leading-relaxed">
+        <p className="text-lg md:text-xl text-white/90 mb-10 max-w-2xl mx-auto leading-relaxed">
           Request a proof-of-value analysis of your software development organisation and discover
           what objective clarity looks like for you.
         </p>

@@ -92,7 +92,7 @@ const ContactModal = ({ open, onOpenChange }: ContactModalProps) => {
           </DialogDescription>
         </DialogHeader>
         
-        <form onSubmit={handleSubmit} className="space-y-4 mt-4">
+        <form onSubmit={handleSubmit} className="space-y-4 mt-4" noValidate>
           <div className="space-y-2">
             <Label htmlFor="name" className="text-minimal text-arrio-purple">Name</Label>
             <Input
@@ -101,10 +101,12 @@ const ContactModal = ({ open, onOpenChange }: ContactModalProps) => {
               placeholder="Your name"
               value={formData.name}
               onChange={handleChange("name")}
+              aria-invalid={!!errors.name}
+              aria-describedby={errors.name ? "name-error" : undefined}
               className="bg-input border-arrio-sage/30 focus:ring-arrio-forest focus:border-arrio-forest"
             />
             {errors.name && (
-              <p className="text-sm text-destructive">{errors.name}</p>
+              <p id="name-error" className="text-sm text-destructive" role="alert">{errors.name}</p>
             )}
           </div>
 
@@ -116,10 +118,12 @@ const ContactModal = ({ open, onOpenChange }: ContactModalProps) => {
               placeholder="you@example.com"
               value={formData.email}
               onChange={handleChange("email")}
+              aria-invalid={!!errors.email}
+              aria-describedby={errors.email ? "email-error" : undefined}
               className="bg-input border-arrio-sage/30 focus:ring-arrio-forest focus:border-arrio-forest"
             />
             {errors.email && (
-              <p className="text-sm text-destructive">{errors.email}</p>
+              <p id="email-error" className="text-sm text-destructive" role="alert">{errors.email}</p>
             )}
           </div>
 
@@ -131,15 +135,17 @@ const ContactModal = ({ open, onOpenChange }: ContactModalProps) => {
               value={formData.message}
               onChange={handleChange("message")}
               rows={4}
+              aria-invalid={!!errors.message}
+              aria-describedby={errors.message ? "message-error" : undefined}
               className="bg-input border-arrio-sage/30 focus:ring-arrio-forest focus:border-arrio-forest resize-none"
             />
             {errors.message && (
-              <p className="text-sm text-destructive">{errors.message}</p>
+              <p id="message-error" className="text-sm text-destructive" role="alert">{errors.message}</p>
             )}
           </div>
 
           {errors.form && (
-            <p className="text-sm text-destructive">{errors.form}</p>
+            <p className="text-sm text-destructive" role="alert">{errors.form}</p>
           )}
           
           <Button
