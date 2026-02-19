@@ -4,16 +4,16 @@ import heroBg from "@/assets/hero-bg.jpg";
 const LandingHero = () => {
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      {/* Background Image */}
-      <div className="absolute inset-0 bg-cover bg-center bg-no-repeat" style={{ backgroundImage: `url(${heroBg})` }} />
+      {/* Background Image (decorative) */}
+      <div className="absolute inset-0 bg-cover bg-center bg-no-repeat" style={{ backgroundImage: `url(${heroBg})` }} aria-hidden="true" />
 
       {/* Overlay */}
-      <div className="absolute inset-0 hero-overlay" />
+      <div className="absolute inset-0 hero-overlay" aria-hidden="true" />
 
       {/* Content */}
       <div className="relative z-10 text-center max-w-5xl mx-auto px-6 py-20">
         <h1 className="text-4xl md:text-6xl lg:text-7xl font-light text-white text-architectural mb-6 reveal">Software Visibility in the AI Era</h1>
-        <p className="text-lg md:text-xl lg:text-2xl text-white/80 font-light tracking-wide max-w-3xl mx-auto mb-12 reveal-delayed">
+        <p className="text-lg md:text-xl lg:text-2xl text-white/90 font-light tracking-wide max-w-3xl mx-auto mb-12 reveal-delayed">
           Navigating the Organisational Transformation to AI-Native with Objective Clarity of Software Development
         </p>
 

@@ -10,9 +10,11 @@ const Index = () => {
   return (
     <div className="min-h-screen">
       <LandingNavigation />
-      <LandingHero />
-      <LandingOverview />
-      <LandingCTA />
+      <main id="main-content">
+        <LandingHero />
+        <LandingOverview />
+        <LandingCTA />
+      </main>
       <LandingFooter />
     </div>
   );
