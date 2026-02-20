@@ -15,6 +15,8 @@ import Documentation from "./pages/Documentation";
 import TrustCentre from "./pages/TrustCentre";
 import TermsOfService from "./pages/TermsOfService";
 import NotFound from "./pages/NotFound";
+import Proof from "./pages/Proof";
+import ProofItem from "./pages/ProofItem";
 import CookieConsent from "./components/CookieConsent";
 import { initConsentedTracking } from "./components/CookieConsent";
 
