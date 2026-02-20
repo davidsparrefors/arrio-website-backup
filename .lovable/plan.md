@@ -1,31 +1,57 @@
 
-## Add `llms.txt` for AI Crawler Control
+## Trust Centre Page — Implementation Plan
 
-### What is `llms.txt`?
+### Overview
 
-A plain-text file at the root of a website (like `robots.txt`) that tells AI models -- ChatGPT, Gemini, Claude, Perplexity, etc. -- exactly what your organisation does. When these models crawl or reference your site, they use this file to generate accurate, up-to-date answers about you.
+A new `/trust` route will be created as a standalone, clean page. No links will be added to the landing page, navigation, or footer. The page is designed to be a professional reference document for compliance, certificates, and security practices — inspired by the p10y trust centre structure but adapted to Arrio's brand palette and minimalist style.
 
-### What will be created
+---
 
-**File: `public/llms.txt`**
+### Page Structure
 
-A structured plain-text file following the emerging `llms.txt` standard, containing:
+The page will follow the same layout pattern as `PrivacyPolicy.tsx` — using `LandingNavigation` and `LandingFooter`, with a `usePageMeta` hook (marked `noindex: true` since it is not meant to be publicly promoted yet).
 
-- **Company name and tagline**
-- **What Arrio does** -- code-first software analytics for enterprise, shifting from subjective coder-first tracking to standardised code-first analysis
-- **Who it serves** -- C-Level Executives, Procurement Teams, M&A / Technical Due Diligence, AI-Native Transformation leaders
-- **Core offering** -- Proof-of-value analysis of software development organisations
-- **Contact** -- david@arrio.ai
-- **Key pages** with URLs (homepage, privacy, terms, blog)
-- **Social links** (LinkedIn)
+**Sections (top to bottom):**
 
-### Technical details
+1. **Header block** — Arrio logo area (via LandingNavigation), page title "Trust Centre", and a brief description paragraph about Arrio's commitment to security and compliance.
 
-**File to create:**
-- `public/llms.txt` -- placed in the public directory so it's served at `https://arrio.ai/llms.txt`
+2. **Compliance** — A card listing current or planned compliance frameworks:
+   - GDPR
+   - ISO 27001 (planned / in progress)
+   - SOC 2 (planned)
+   Each item shown as a simple row with a badge/label and status indicator.
 
-**File to modify:**
-- `public/robots.txt` -- add a reference line pointing AI crawlers to the `llms.txt` file
-- `public/sitemap.xml` -- no change needed (llms.txt is not an HTML page)
+3. **Resources / Certificates** — A card with a list of document slots. Initially these will be placeholders (e.g. "ISO 27001 Certificate — coming soon") with a lock icon for items not yet uploaded. This section is designed for easy future editing when real certificates are added.
 
-No code changes to React components are needed -- this is a static file served directly by the web server.
+4. **Security Practices** — A simple section listing high-level security controls in a clean grid:
+   - Data encryption in transit and at rest
+   - Access control and authentication
+   - Regular security assessments
+   - Incident response procedures
+   - Data retention and deletion policies
+
+5. **Subprocessors** — A minimal table listing key third-party services used:
+   - Lovable Cloud (hosting & backend)
+   - Cloudflare (CDN & security)
+   - Google Analytics (analytics, with consent)
+   - Microsoft Clarity (session analytics, with consent)
+
+6. **Contact** — A short block linking to `david@arrio.ai` for security or compliance questions, and a link to the Privacy Policy.
+
+---
+
+### Technical Details
+
+**Files to create:**
+- `src/pages/TrustCentre.tsx` — the full page component
+
+**Files to modify:**
+- `src/App.tsx` — add a route `<Route path="/trust" element={<TrustCentre />} />`
+
+**Styling:**
+- Uses existing Arrio brand tokens: `arrio-base-purple`, `arrio-forest`, `arrio-sage`, `arrio-blue`
+- Cards use `border border-border rounded-lg p-6` consistent with existing UI
+- No new dependencies needed — uses existing lucide-react icons (Shield, Lock, FileText, CheckCircle, Mail)
+- Page is `noindex: true` so it won't appear in search results until intentionally promoted
+
+**Route:** `/trust` — accessible directly via URL but not linked from any navigation or footer element.
