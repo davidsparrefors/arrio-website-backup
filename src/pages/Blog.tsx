@@ -1,154 +1,151 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import Navigation from "@/components/Navigation";
+import LandingNavigation from "@/components/LandingNavigation";
+import LandingFooter from "@/components/LandingFooter";
 import { blogPosts } from "@/data/blogPosts";
 import { usePageMeta } from "@/hooks/usePageMeta";
+
+const CATEGORIES = ["ALL", "AI STRATEGY", "DUE DILIGENCE", "ENTERPRISE SOFTWARE"];
 
 const Blog = () => {
   usePageMeta({
     path: "/blog",
     title: "Insights - Arrio",
-    description: "Exploring the intersection of architecture, design, and human experience through thoughtful analysis and contemporary perspectives.",
+    description: "Perspectives on AI visibility, software due diligence, and enterprise software strategy from the Arrio team.",
+    noindex: true,
   });
+
   const [activeCategory, setActiveCategory] = useState("ALL");
-  
-  const categories = ["ALL", "SUSTAINABILITY", "DESIGN", "URBAN PLANNING"];
-  
-  const filteredPosts = activeCategory === "ALL" 
-    ? blogPosts 
-    : blogPosts.filter(post => post.category === activeCategory);
+
+  const filteredPosts =
+    activeCategory === "ALL"
+      ? blogPosts
+      : blogPosts.filter((post) => post.category === activeCategory);
 
   return (
     <div className="min-h-screen bg-background">
-      <Navigation />
-      
-      {/* Hero Section */}
-      <section className="pt-32 pb-20">
-        <div className="container mx-auto px-6">
-          <div className="max-w-7xl mx-auto">
-            <div className="mb-12">
-              <h1 className="text-6xl md:text-8xl font-light text-architectural mb-8">
-                INSIGHTS
-              </h1>
-              <p className="text-xl text-muted-foreground max-w-3xl">
-                Exploring the intersection of architecture, design, and human experience 
-                through thoughtful analysis and contemporary perspectives.
-              </p>
-            </div>
-          </div>
+      <LandingNavigation />
+
+      {/* Hero */}
+      <section className="bg-arrio-base-purple pt-40 pb-24">
+        <div className="container mx-auto px-6 max-w-7xl">
+          <p className="text-sm tracking-widest text-arrio-sage mb-6">INSIGHTS</p>
+          <div className="w-12 h-0.5 bg-arrio-forest mb-8" />
+          <h1 className="text-4xl md:text-6xl lg:text-7xl font-light text-white mb-8 leading-tight max-w-3xl">
+            Perspectives on software and AI.
+          </h1>
+          <p className="text-white/60 text-lg max-w-xl leading-relaxed">
+            Analysis on AI visibility, due diligence, and what it takes to make enterprise software legible.
+          </p>
         </div>
       </section>
 
-      {/* Filter Categories */}
-      <section className="pb-16">
-        <div className="container mx-auto px-6">
-          <div className="max-w-7xl mx-auto">
-            <div className="flex flex-wrap gap-8 justify-center md:justify-start">
-              {categories.map((category) => (
-                <button
-                  key={category}
-                  onClick={() => setActiveCategory(category)}
-                  className={`text-minimal transition-colors duration-300 relative group ${
-                    activeCategory === category 
-                      ? "text-foreground" 
-                      : "text-muted-foreground hover:text-foreground"
-                  }`}
-                >
-                  {category}
-                  <span className={`absolute bottom-0 left-0 w-full h-px bg-foreground transition-transform duration-300 origin-left ${
-                    activeCategory === category 
-                      ? "scale-x-100" 
+      {/* Category Filter */}
+      <section className="py-10 border-b border-border">
+        <div className="container mx-auto px-6 max-w-7xl">
+          <div className="flex flex-wrap gap-8">
+            {CATEGORIES.map((category) => (
+              <button
+                key={category}
+                onClick={() => setActiveCategory(category)}
+                className={`text-xs tracking-widest font-medium transition-colors duration-300 relative pb-1 ${
+                  activeCategory === category
+                    ? "text-arrio-forest"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                {category}
+                <span
+                  className={`absolute bottom-0 left-0 w-full h-px bg-arrio-forest transition-transform duration-300 origin-left ${
+                    activeCategory === category
+                      ? "scale-x-100"
                       : "scale-x-0 group-hover:scale-x-100"
-                  }`}></span>
-                </button>
-              ))}
-            </div>
+                  }`}
+                />
+              </button>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Blog Posts Grid */}
-      <section className="pb-32">
-        <div className="container mx-auto px-6">
-          <div className="max-w-7xl mx-auto">
+      {/* Posts Grid */}
+      <section className="py-24">
+        <div className="container mx-auto px-6 max-w-7xl">
+          {filteredPosts.length === 0 ? (
+            <p className="text-muted-foreground text-lg">No posts in this category yet.</p>
+          ) : (
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-12 lg:gap-16">
               {filteredPosts.map((post) => (
-                <article key={post.id} className="group">
-                  <Link to={`/blog/${post.id}`} className="block">
-                    <div className="relative overflow-hidden mb-6">
-                      <img 
-                        src={post.image} 
+                <article key={post.id} className="group flex flex-col">
+                  <Link to={`/blog/${post.id}`} className="block flex-1">
+                    {/* Image */}
+                    <div className="relative overflow-hidden mb-6 aspect-[16/9]">
+                      <img
+                        src={post.image}
                         alt={post.title}
                         loading="lazy"
                         decoding="async"
-                        width={600}
-                        height={256}
-                        className="w-full h-64 object-cover transition-transform duration-700 group-hover:scale-105"
+                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                       />
-                      <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                      
-                      {/* Category Badge */}
-                      <div className="absolute top-4 left-4 bg-background/90 backdrop-blur-sm px-3 py-1">
-                        <span className="text-xs text-foreground font-medium">
+                      <div className="absolute inset-0 bg-arrio-base-purple/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                      {/* Category badge */}
+                      <div className="absolute top-4 left-4 bg-arrio-base-purple/90 backdrop-blur-sm px-3 py-1">
+                        <span className="text-xs text-arrio-sage font-medium tracking-wider">
                           {post.category}
                         </span>
                       </div>
                     </div>
-                    
-                    <div className="space-y-4">
-                      <div className="flex items-center text-xs text-muted-foreground space-x-4">
-                        <span>{post.date}</span>
-                        <span>•</span>
-                        <span>{post.readTime}</span>
-                        <span>•</span>
-                        <span>{post.author}</span>
-                      </div>
-                      
-                      <h2 className="text-xl lg:text-2xl font-light text-architectural group-hover:text-muted-foreground transition-colors duration-500">
-                        {post.title}
-                      </h2>
-                      
-                      <p className="text-muted-foreground leading-relaxed line-clamp-3">
-                        {post.excerpt}
-                      </p>
-                      
-                      <div className="pt-4">
-                        <span className="text-minimal text-foreground hover:text-muted-foreground transition-colors duration-300 relative group-hover:underline">
-                          READ MORE
-                        </span>
-                      </div>
+
+                    {/* Meta */}
+                    <div className="flex items-center text-xs text-muted-foreground space-x-3 mb-4 tracking-wide">
+                      <span>{post.date}</span>
+                      <span>·</span>
+                      <span>{post.readTime}</span>
+                      <span>·</span>
+                      <span>{post.author}</span>
                     </div>
+
+                    {/* Title */}
+                    <h2 className="text-xl font-light text-arrio-base-purple mb-4 leading-snug group-hover:text-arrio-forest transition-colors duration-300">
+                      {post.title}
+                    </h2>
+
+                    {/* Excerpt */}
+                    <p className="text-muted-foreground leading-relaxed line-clamp-3 text-sm mb-6">
+                      {post.excerpt}
+                    </p>
+
+                    {/* Read more */}
+                    <span className="text-xs tracking-widest text-arrio-forest font-medium border-b border-arrio-forest/40 pb-0.5 group-hover:border-arrio-forest transition-colors duration-300">
+                      READ MORE
+                    </span>
                   </Link>
                 </article>
               ))}
             </div>
-          </div>
+          )}
         </div>
       </section>
 
-      {/* Newsletter Section */}
-      <section className="py-32 bg-muted">
-        <div className="container mx-auto px-6">
-          <div className="max-w-4xl mx-auto text-center">
-            <h2 className="text-4xl md:text-6xl font-light text-architectural mb-8">
-              Stay Informed
-            </h2>
-            <p className="text-xl text-muted-foreground mb-12">
-              Subscribe to our newsletter for the latest insights on architecture and design
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 max-w-lg mx-auto">
-              <input 
-                type="email" 
-                placeholder="Enter your email"
-                className="flex-1 px-6 py-4 bg-background border border-border text-foreground placeholder:text-muted-foreground"
-              />
-              <button className="px-8 py-4 bg-foreground text-background hover:bg-muted-foreground transition-colors duration-300">
-                SUBSCRIBE
-              </button>
-            </div>
-          </div>
+      {/* CTA */}
+      <section className="py-20 bg-arrio-base-purple">
+        <div className="container mx-auto px-6 max-w-7xl text-center">
+          <h2 className="text-3xl md:text-4xl font-light text-white mb-4">
+            Want to talk about what you're seeing?
+          </h2>
+          <p className="text-white/60 mb-10 text-lg max-w-xl mx-auto">
+            If any of these topics resonate, we'd like to hear about your context.
+          </p>
+          <a
+            href="mailto:david@arrio.ai"
+            className="inline-block bg-arrio-forest text-white px-8 py-3.5 rounded-md text-sm font-medium hover:bg-arrio-forest/90 transition-colors"
+          >
+            Get in touch
+          </a>
         </div>
       </section>
+
+      <LandingFooter />
     </div>
   );
 };
