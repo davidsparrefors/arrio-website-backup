@@ -7,6 +7,7 @@ import Index from "./pages/Index";
 import InactivePage from "./pages/InactivePage";
 
 import PrivacyPolicy from "./pages/PrivacyPolicy";
+import Documentation from "./pages/Documentation";
 import TrustCentre from "./pages/TrustCentre";
 import TermsOfService from "./pages/TermsOfService";
 import NotFound from "./pages/NotFound";
