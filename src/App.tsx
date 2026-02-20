@@ -15,6 +15,8 @@ import Documentation from "./pages/Documentation";
 import TrustCentre from "./pages/TrustCentre";
 import TermsOfService from "./pages/TermsOfService";
 import NotFound from "./pages/NotFound";
+import Proof from "./pages/Proof";
+import ProofItem from "./pages/ProofItem";
 import CookieConsent from "./components/CookieConsent";
 import { initConsentedTracking } from "./components/CookieConsent";
 
@@ -40,6 +42,8 @@ const App = () => (
           <Route path="/privacy" element={<PrivacyPolicy />} />
           <Route path="/terms" element={<TermsOfService />} />
           <Route path="/trust" element={<TrustCentre />} />
+          <Route path="/proof" element={<Proof />} />
+          <Route path="/proof/:id" element={<ProofItem />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
