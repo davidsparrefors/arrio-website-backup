@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import { Link } from "react-router-dom";
 import { BookOpen, ChevronDown, ChevronRight, Play, ImageIcon, Menu, X, Info, Code } from "lucide-react";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import LandingNavigation from "@/components/LandingNavigation";
@@ -281,6 +282,28 @@ export default function Documentation() {
           id="main-content"
           className="flex-1 px-6 md:px-12 lg:px-16 pt-10 md:pt-14 pb-24 mt-[48px] md:mt-0 max-w-3xl"
         >
+          {/* Breadcrumb */}
+          <nav aria-label="Breadcrumb" className="mb-8">
+            <ol className="flex items-center gap-1.5 flex-wrap">
+              <li>
+                <Link
+                  to="/"
+                  className="text-sm text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary rounded"
+                >
+                  Home
+                </Link>
+              </li>
+              <li aria-hidden="true">
+                <ChevronRight className="h-3.5 w-3.5 text-arrio-forest/40" />
+              </li>
+              <li>
+                <span className="text-sm text-foreground font-medium" aria-current="page">
+                  Documentation
+                </span>
+              </li>
+            </ol>
+          </nav>
+
           {/* Page intro */}
           <div className="mb-12">
             <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-3">
