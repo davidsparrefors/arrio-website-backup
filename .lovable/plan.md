@@ -1,104 +1,69 @@
 
-## Documentation Page — `/documentation`
+## About Us Page — `/about`
 
 ### Overview
 
-A new `/documentation` route will be created as a standalone reference page — not linked from any navigation or footer yet. The page will follow the Notion-style documentation layout: a fixed left sidebar with a hierarchical menu of sections, and a main content area that scrolls through all content (or reacts to sidebar navigation). All content sections will contain placeholder text ("More information coming soon") ready to be filled in later. The page also supports video embeds and other rich content types via placeholder slots.
+A new, standalone `/about` page replacing the current `InactivePage` placeholder at that route. The page uses `LandingNavigation` and `LandingFooter` for consistent framing. It follows a clean editorial layout — structured sections with tasteful image placeholders, Arrio brand colours, and no decorative excess. All copy and images are placeholder-ready; the user will fill them in later.
+
+The page is **not linked** from anywhere. It replaces the `InactivePage` route entry in `App.tsx` and is set to `noindex: true` until ready to promote.
 
 ---
 
-### Layout Architecture
+### Page Structure (top to bottom)
 
-The page uses a two-column layout:
+**1. Hero / Intro Block**
+A full-width banner section with a dark `arrio-base-purple` background and large headline. A horizontal rule of `arrio-forest` green acts as a brand accent. Short placeholder intro copy sits below. This gives the page immediate visual weight without being distracting.
 
-```text
-┌─────────────────────────────────────────────────────────┐
-│  LandingNavigation (top bar, logo only)                 │
-├──────────────────┬──────────────────────────────────────┤
-│                  │                                       │
-│  Left Sidebar    │  Main Content Area                   │
-│  (fixed, 260px)  │  (scrollable)                        │
-│                  │                                       │
-│  • Section nav   │  Section heading                     │
-│  • Subsections   │  Body text / content                 │
-│  • Active state  │  Video placeholder                   │
-│                  │  More content...                     │
-│                  │                                       │
-└──────────────────┴──────────────────────────────────────┘
-```
+**2. Mission Statement — Two-Column**
+Left: large pull-quote or mission statement placeholder in big light font.
+Right: two short body paragraphs of placeholder copy explaining who Arrio is. Uses the same two-column grid pattern as `LandingOverview.tsx`.
 
-On mobile, the sidebar collapses into a top dropdown/menu toggle so the page is still usable on small screens.
+**3. Image + Text Block (alternating layout)**
+A simple two-column section: one side is a styled image placeholder (aspect-ratio 4:3 box with a soft `arrio-sage/20` background and an `Image` icon), the other side has a heading + body copy placeholder. This is the slot for a real team photo or office image later.
 
----
+**4. Values / Principles — Three Cards**
+A row of three simple cards, each with a small forest-green icon, a short title ("Clarity", "Integrity", "Partnership"), and a single placeholder sentence. Uses `border border-border rounded-lg p-6` consistent with TrustCentre cards.
 
-### Sidebar Navigation Structure
+**5. Team Section**
+A clean grid of three person cards (3 columns on desktop, 1 on mobile). Each card has:
+- A circular image placeholder (`bg-arrio-sage/20`, `rounded-full`, `User` icon)
+- Name placeholder: "Team Member Name"
+- Title placeholder: "Role / Title"
+- Short bio placeholder sentence
 
-The left sidebar will contain these top-level sections, each expandable with subsections. All are placeholder content for now:
+This section is the most easily populated with real content later.
 
-1. **Getting Started**
-   - What is Arrio?
-   - Quick Start Guide
-   - Key Concepts
-
-2. **Platform Overview**
-   - Dashboard
-   - AI Visibility Tracking
-   - Citations & Mentions
-
-3. **Integrations**
-   - Connecting your tools
-   - API Access
-   - Webhooks
-
-4. **Account & Settings**
-   - Managing your account
-   - Billing & Plans
-   - Team & Permissions
-
-5. **Security & Compliance**
-   - Data handling
-   - Certifications
-   - GDPR & Privacy
-
----
-
-### Main Content Sections
-
-Each section will render:
-- A large section heading
-- A short body paragraph with placeholder "More information coming soon." text
-- A **video placeholder** block (grey bordered box with a play icon and "Video coming soon" label) — ready to swap for a real `<iframe>` or `<video>` element later
-- An **info card placeholder** for screenshots or diagrams
-
-The active section in the sidebar highlights to match the user's scroll position (using `IntersectionObserver`) so it behaves like a real documentation site.
+**6. Contact CTA Block**
+A simple `arrio-base-purple` background strip with white text: "Want to know more?" and a mailto link button styled consistently with the landing page CTA (`bg-arrio-forest`).
 
 ---
 
 ### Technical Details
 
 **Files to create:**
-- `src/pages/Documentation.tsx` — full page component
+- `src/pages/About.tsx` — the full page component (note: `src/components/About.tsx` exists as a section component but there is no `src/pages/About.tsx` — confirmed by the existing route pointing to `InactivePage`)
 
 **Files to modify:**
-- `src/App.tsx` — add `<Route path="/documentation" element={<Documentation />} />`
+- `src/App.tsx` — replace:
+  ```tsx
+  <Route path="/about" element={<InactivePage path="/about" title="About" />} />
+  ```
+  with:
+  ```tsx
+  <Route path="/about" element={<About />} />
+  ```
 
-**Layout approach:**
-- Uses `flex` layout: sidebar `w-64 shrink-0` fixed on the left, main content `flex-1 overflow-y-auto`
-- Sidebar is `sticky top-[72px] h-[calc(100vh-72px)] overflow-y-auto` (below the nav bar)
-- On mobile (`md:hidden`), the sidebar becomes a collapsible drawer triggered by a "Menu" button at the top of the page
-- Active section tracking via `IntersectionObserver` watching `<section id="...">` elements
-
-**Content support (placeholder-ready slots):**
-- **Video block**: A styled `div` with a `Play` icon from lucide-react — easy to replace with `<iframe src="...">` when real videos are available
-- **Image/screenshot block**: A placeholder `div` with `Image` icon
-- **Code block**: A `<pre>` styled container for future code snippets
-- **Info callout**: A highlighted `div` for tips and notes
+**Styling approach:**
+- Hero uses `bg-arrio-base-purple` with white text, consistent with the footer
+- Section backgrounds alternate between `bg-background` and `bg-arrio-sage/10` (same as `LandingOverview`) for visual rhythm
+- Brand accent lines use `border-l-2 border-arrio-forest` (same pattern as `LandingOverview`)
+- Image placeholders: `aspect-video rounded-lg bg-arrio-sage/20 flex items-center justify-center`
+- Icons from lucide-react: `User`, `Image`, `Target`, `Shield`, `Handshake`
+- All cards and section containers follow the `max-w-7xl mx-auto` convention
 
 **SEO:**
-- `usePageMeta` with `noindex: true` — hidden from search engines until the page is ready to publish
-- Title: `"Documentation - Arrio"`
-- No links to this page from `LandingNavigation`, `LandingFooter`, or any existing page
+- `usePageMeta` with `noindex: true`
+- Title: `"About Us - Arrio"`
+- Description: placeholder description about Arrio's mission
 
-**No new dependencies** — uses only existing lucide-react icons (`BookOpen`, `ChevronRight`, `Play`, `Image`, `Menu`, `X`, `ChevronDown`) and existing Tailwind/brand tokens.
-
-**Route:** `/documentation` — accessible via direct URL only.
+**No new dependencies** needed.
