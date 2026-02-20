@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import { Link } from "react-router-dom";
 import { BookOpen, ChevronDown, ChevronRight, Play, ImageIcon, Menu, X, Info, Code } from "lucide-react";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import LandingNavigation from "@/components/LandingNavigation";

@@ -52,12 +52,12 @@ const LandingFooter = () => {
           <div>
             <h4 className="text-white font-medium mb-4">Legal</h4>
             <div className="flex flex-col gap-2">
-              <a href="/privacy" className="text-arrio-sage hover:text-white transition-colors text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-arrio-sage rounded">
+              <Link to="/privacy" className="text-arrio-sage hover:text-white transition-colors text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-arrio-sage rounded">
                 Privacy Policy
-              </a>
-              <a href="/terms" className="text-arrio-sage hover:text-white transition-colors text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-arrio-sage rounded">
+              </Link>
+              <Link to="/terms" className="text-arrio-sage hover:text-white transition-colors text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-arrio-sage rounded">
                 Terms of Service
-              </a>
+              </Link>
             </div>
           </div>
         </div>
