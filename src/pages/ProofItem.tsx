@@ -56,8 +56,7 @@ const ProofItem = () => {
               to="/proof"
               className="inline-flex items-center gap-2 text-xs tracking-widest text-arrio-forest font-medium hover:text-arrio-base-purple transition-colors duration-300"
             >
-              <ArrowLeft className="w-4 h-4" />
-              BACK TO PROOF
+              ← BACK TO PROOF
             </Link>
           </div>
         </div>

@@ -30,8 +30,7 @@ const BlogPost = () => {
               to="/blog"
               className="inline-flex items-center gap-2 text-xs tracking-widest text-arrio-forest font-medium hover:text-arrio-base-purple transition-colors duration-300"
             >
-              <ArrowLeft className="w-4 h-4" />
-              BACK TO INSIGHTS
+              ← BACK TO INSIGHTS
             </Link>
           </div>
         </div>
