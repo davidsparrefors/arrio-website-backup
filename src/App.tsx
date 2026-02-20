@@ -7,6 +7,8 @@ import Index from "./pages/Index";
 import InactivePage from "./pages/InactivePage";
 import About from "./pages/About";
 import Services from "./pages/Services";
+import Blog from "./pages/Blog";
+import BlogPost from "./pages/BlogPost";
 
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import Documentation from "./pages/Documentation";
