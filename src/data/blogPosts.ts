@@ -12,314 +12,178 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
-    id: "sustainable-architecture-future",
-    title: "The Future of Sustainable Architecture",
-    excerpt: "Exploring how modern architectural practices are evolving to meet environmental challenges while maintaining design excellence.",
-    content: `
-# The Future of Sustainable Architecture
+    id: "what-ai-visibility-means-for-enterprise-software-teams",
+    title: "What AI Visibility Actually Means for Enterprise Software Teams",
+    excerpt: "Most organisations have invested heavily in AI tooling for their software teams. Far fewer know whether those investments are delivering anything.",
+    content: `# What AI Visibility Actually Means for Enterprise Software Teams
 
-The architectural landscape is undergoing a profound transformation as we face the urgent need to address climate change and environmental degradation. Sustainable architecture is no longer a niche consideration—it has become the cornerstone of responsible design practice.
+Most organisations have invested heavily in AI tooling for their software teams. Far fewer know whether those investments are delivering anything measurable.
 
-## Defining Sustainable Architecture
+## The Problem With How AI Adoption Is Currently Measured
 
-Sustainable architecture encompasses more than just energy efficiency. It represents a holistic approach to building design that considers the entire lifecycle of a structure, from material sourcing to end-of-life disposal. This philosophy integrates environmental, social, and economic factors to create buildings that not only minimize their ecological footprint but also enhance the quality of life for their occupants.
+When companies try to assess AI adoption inside their engineering functions, they almost always rely on one of two approaches: asking people (surveys, manager check-ins) or counting licences (how many Copilot seats are active, how many Cursor subscriptions are running). Neither tells you what you need to know.
 
-## Key Principles of Sustainable Design
+Surveys measure perception. Licence counts measure payment. Neither measures output.
 
-### Material Selection
-The choice of building materials plays a crucial role in sustainable architecture. Architects are increasingly turning to:
-- Recycled and upcycled materials
-- Locally sourced materials to reduce transportation emissions
-- Bio-based materials like bamboo, cork, and mycelium
-- Materials with low embodied energy
+The question that actually matters is: **what is your code shipping faster, and by how much?**
 
-### Energy Efficiency
-Modern sustainable buildings incorporate:
-- Passive solar design principles
-- High-performance insulation systems
-- Smart building technologies
-- Renewable energy integration
-- Natural ventilation strategies
+## What Genuine AI Visibility Looks Like
 
-### Water Management
-Sustainable architecture addresses water conservation through:
-- Rainwater harvesting systems
-- Greywater recycling
-- Permeable landscaping
-- Low-flow fixtures and appliances
+Real AI visibility is code-first. It operates at the level of commits, pull requests, review cycles, and deployment frequency — not at the level of tool subscriptions or developer sentiment.
 
-## Emerging Trends
+When you have genuine visibility, you can answer questions like:
 
-The future of sustainable architecture is being shaped by several emerging trends:
+- Which parts of the codebase are seeing AI-assisted output patterns (higher velocity, lower defect density per commit)?
+- Which teams are adopting AI workflows in a way that compounds over time versus teams that adopted tools but reverted to manual patterns within 90 days?
+- What is the measurable delta in throughput — and is it attributable to tooling, or to headcount changes, or to project type?
 
-### Biophilic Design
-The integration of natural elements into built environments is gaining momentum. This approach recognizes the innate human connection to nature and seeks to incorporate natural light, ventilation, vegetation, and organic forms into architectural design.
+These are not survey questions. They require instrumentation at the repository and CI/CD layer.
 
-### Circular Economy Principles
-Architects are beginning to design for disassembly, creating buildings that can be easily deconstructed and their materials reused in new projects. This approach challenges the traditional linear model of construction and waste.
+## Why This Matters Beyond Engineering
 
-### Carbon-Neutral and Carbon-Negative Buildings
-The next generation of sustainable buildings aims not just to minimize carbon emissions but to actively remove carbon from the atmosphere through innovative design and material choices.
+For executives and procurement teams, this is fundamentally a capital allocation question. Software tooling budgets have grown significantly on the back of AI promises. Without visibility into actual productivity outcomes, there is no basis for deciding whether to expand, consolidate, or renegotiate those investments.
 
-## Challenges and Opportunities
+For M&A contexts, AI visibility becomes even more critical. A target company's engineering team may present as highly AI-enabled in pitches and in management interviews. Code-layer analysis often tells a different story — or a more nuanced one.
 
-While the path toward sustainable architecture presents challenges—including higher upfront costs, regulatory barriers, and the need for specialized knowledge—it also offers tremendous opportunities. These include reduced operational costs, improved occupant health and productivity, and the potential to create resilient communities that can adapt to changing environmental conditions.
+## Getting Started
 
-## Conclusion
+AI visibility doesn't require a full instrumentation overhaul from day one. The highest-signal starting points are:
 
-The future of architecture lies in our ability to create buildings that work in harmony with natural systems. As architects, we have the responsibility and the opportunity to design a built environment that supports both human well-being and planetary health. The transition to sustainable architecture is not just an environmental imperative—it is a creative challenge that will define the next era of architectural innovation.
+1. **Commit pattern analysis** — velocity, frequency, and size distributions across teams over time
+2. **Review cycle benchmarking** — time from PR open to merge, correlated with AI tooling rollout dates
+3. **Defect attribution** — where are post-deployment bugs originating, and is that changing?
+
+The goal is not to surveil engineers. It is to give leadership an honest, data-grounded picture of where AI is compounding value and where it isn't.
+
+## Placeholder Note
+
+*This is a placeholder post. Real article content will be added here. The structure above demonstrates the formatting and depth expected for Arrio editorial content.*
     `,
-    author: "Sarah Chen",
-    date: "2024-03-15",
-    readTime: "8 min read",
-    category: "SUSTAINABILITY",
-    image: "/src/assets/blog-sustainable-architecture.jpg"
-  },
-  {
-    id: "minimalism-modern-living",
-    title: "Minimalism in Modern Living Spaces",
-    excerpt: "How the principles of minimalist design are reshaping contemporary residential architecture and interior spaces.",
-    content: `
-# Minimalism in Modern Living Spaces
-
-In an era of overwhelming digital noise and material excess, minimalist architecture offers a sanctuary of calm and clarity. This design philosophy, rooted in the Japanese concept of "ma" (negative space) and Scandinavian functionality, has evolved into a defining characteristic of contemporary residential design.
-
-## The Philosophy Behind Minimalism
-
-Minimalist architecture is not about creating empty or stark spaces—it's about intentional design choices that prioritize function, beauty, and the essential elements of living. The approach emphasizes:
-
-- **Simplicity over complexity**
-- **Quality over quantity**
-- **Space over stuff**
-- **Light over ornament**
-
-## Core Elements of Minimalist Design
-
-### Clean Lines and Geometric Forms
-Minimalist architecture favors simple geometric shapes and clean lines. This creates a sense of order and tranquility that serves as a backdrop for daily life. The absence of decorative elements allows the architecture itself to become the focal point.
-
-### Natural Materials
-The minimalist palette typically includes:
-- Raw concrete
-- Natural wood
-- Steel and glass
-- Stone and marble
-- Neutral textiles
-
-These materials are chosen for their inherent beauty and authenticity, often displayed in their natural state without excessive finishing or treatment.
-
-### Strategic Use of Light
-Natural light becomes a design element in minimalist spaces. Large windows, skylights, and glass walls not only illuminate the interior but create a connection with the outdoors. The interplay of light and shadow throughout the day adds depth and interest to otherwise simple surfaces.
-
-### Functional Furniture and Built-ins
-Every piece serves a purpose in minimalist design. Furniture is often built-in or carefully selected for both function and aesthetic value. Storage solutions are integrated seamlessly into the architecture, maintaining the clean lines while providing necessary functionality.
-
-## The Psychology of Minimalist Living
-
-Research in environmental psychology suggests that minimalist spaces can have profound effects on mental well-being:
-
-### Reduced Stress and Anxiety
-Clutter-free environments have been shown to reduce cortisol levels and promote feelings of calm and control.
-
-### Enhanced Focus and Productivity
-With fewer visual distractions, occupants often report improved concentration and mental clarity.
-
-### Greater Appreciation for Quality
-When surrounded by fewer but higher-quality items, people tend to develop a deeper appreciation for craftsmanship and design.
-
-## Challenges and Considerations
-
-### Storage Solutions
-One of the biggest challenges in minimalist design is providing adequate storage while maintaining clean aesthetics. This requires creative solutions such as:
-- Hidden storage compartments
-- Multi-functional furniture
-- Dedicated storage rooms or areas
-
-### Personalization
-Creating minimalist spaces that feel warm and personal requires careful curation of meaningful objects and artwork.
-
-### Maintenance
-Minimalist spaces can show wear and dirt more easily, requiring consistent maintenance to preserve their pristine appearance.
-
-## Minimalism and Sustainability
-
-The minimalist approach aligns naturally with sustainable design principles:
-- **Reduced material consumption**
-- **Focus on durability over trends**
-- **Energy efficiency through passive design**
-- **Long-term thinking over short-term aesthetics**
-
-## Conclusion
-
-Minimalism in modern living spaces represents more than just an aesthetic choice—it's a lifestyle philosophy that prioritizes intention, quality, and well-being. As our lives become increasingly complex, the simplicity and clarity of minimalist design offer a path toward more meaningful and sustainable ways of living.
-
-The challenge for architects and designers is to create minimalist spaces that feel alive and welcoming rather than cold or sterile. When executed thoughtfully, minimalist design can provide the perfect canvas for life's most important moments.
-    `,
-    author: "Marcus Rodriguez",
-    date: "2024-03-10",
+    author: "David Sparrefors",
+    date: "2026-02-20",
     readTime: "6 min read",
-    category: "DESIGN",
-    image: "/src/assets/blog-minimalist-living.jpg"
+    category: "AI STRATEGY",
+    image: "https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&auto=format&fit=crop&q=60",
   },
   {
-    id: "urban-planning-community-spaces",
-    title: "Urban Planning and Community Spaces",
-    excerpt: "Examining the role of thoughtful urban planning in creating vibrant, inclusive communities through architectural design.",
-    content: `
-# Urban Planning and Community Spaces
+    id: "five-red-flags-software-due-diligence",
+    title: "Five Red Flags in Software Due Diligence That M&A Teams Miss",
+    excerpt: "Technical due diligence is often treated as a checklist exercise. The most costly mistakes happen in the gaps between the standard questions.",
+    content: `# Five Red Flags in Software Due Diligence That M&A Teams Miss
 
-The fabric of our cities is woven through the careful orchestration of public and private spaces, each contributing to the complex ecosystem of urban life. As populations continue to urbanize, the role of thoughtful urban planning and community-centered architectural design becomes increasingly critical in shaping livable, sustainable, and equitable cities.
+Technical due diligence is often treated as a checklist exercise. The most costly mistakes happen in the gaps between the standard questions.
 
-## The Evolution of Urban Planning
+## Why Standard DD Falls Short
 
-Urban planning has evolved from purely functional considerations—managing traffic flow, utilities, and zoning—to encompass broader goals of social equity, environmental sustainability, and community well-being. This shift recognizes that cities are not just collections of buildings and infrastructure, but complex social organisms that require careful nurturing.
+Most technical due diligence processes cover the obvious ground: architecture documentation, security posture, infrastructure costs, and a high-level code review. These are necessary. They are rarely sufficient.
 
-### From Zoning to Place-Making
+The gap is in the dynamic picture — how the engineering function actually operates, not just what it has produced so far. That gap is where post-acquisition surprises live.
 
-Traditional zoning practices often created segregated, single-use districts that required extensive commuting and limited social interaction. Contemporary urban planning embraces mixed-use development and place-making strategies that:
+## Red Flag 1: Engineering Velocity Claims That Don't Match Code History
 
-- **Encourage walkability and cycling**
-- **Mix residential, commercial, and office spaces**
-- **Create destinations rather than just developments**
-- **Foster chance encounters and community building**
+Management teams frequently present AI-driven productivity narratives during a deal process. "Our team is 40% more productive since we rolled out Copilot." These claims are almost never validated against actual repository data.
 
-## The Architecture of Community
+A code-layer analysis of commit frequency, PR cycle times, and deployment cadence over the past 18–24 months often tells a more accurate story. Sometimes it confirms the claim. Often, it reveals that velocity improvements are attributable to headcount additions or scope reductions rather than AI tooling.
 
-Community spaces serve as the living rooms of our cities—places where strangers become neighbors, where cultural exchange happens naturally, and where the social fabric of urban life is strengthened.
+## Red Flag 2: Undisclosed Technical Debt in Non-Core Modules
 
-### Public Squares and Plazas
-Well-designed public squares act as outdoor rooms that can accommodate a variety of activities:
-- **Markets and festivals**
-- **Informal gatherings and people-watching**
-- **Children's play and elderly socialization**
-- **Political demonstrations and civic engagement**
+Due diligence naturally focuses on the core product. Legacy modules, internal tooling, and integrations layer frequently escape scrutiny. These are often where the real debt sits — and where post-acquisition engineering capacity disappears for months.
 
-### Community Centers and Libraries
-Modern community centers are evolving beyond their traditional roles to become:
-- **Flexible spaces that adapt to different needs**
-- **Technology hubs providing digital access**
-- **Venues for lifelong learning and skill development**
-- **Safe havens during emergencies or extreme weather**
+A full dependency and coupling analysis across the entire codebase, not just the flagship product, is the baseline standard. It is rarely performed.
 
-### Parks and Green Spaces
-Urban parks provide essential ecosystem services while creating opportunities for recreation, contemplation, and community gathering. Effective park design considers:
-- **Diverse programming for different age groups**
-- **Seasonal activities and year-round usability**
-- **Biodiversity and habitat creation**
-- **Stormwater management and climate resilience**
+## Red Flag 3: Key-Person Risk Hidden in Commit History
 
-## Principles of Inclusive Design
+Commit attribution analysis frequently reveals that 60–80% of domain-critical code was written by one or two engineers. If those engineers are identified as flight risks, or if they are already on notice, the technical asset value of the business changes materially.
 
-Creating truly community-centered spaces requires attention to inclusivity and accessibility:
+This is discoverable in the data. It is almost never surfaced in standard DD interviews.
 
-### Universal Design
-Spaces should be usable by people of all abilities, ages, and backgrounds. This includes:
-- **Physical accessibility through ramps, elevators, and clear sightlines**
-- **Sensory considerations for those with hearing or visual impairments**
-- **Cultural sensitivity in programming and design**
-- **Economic accessibility through free or low-cost activities**
+## Red Flag 4: Vendor AI Adoption Overstated in Materials
 
-### Safety and Comfort
-Community spaces must feel safe and welcoming to all users:
-- **Good lighting and clear sightlines**
-- **Natural surveillance through strategic positioning**
-- **Comfortable seating and weather protection**
-- **Clean and well-maintained facilities**
+Target companies increasingly position themselves as "AI-native" in pitch materials. The actual level of AI integration in the product and in the engineering workflow is frequently overstated.
 
-## The Role of Participation
+Questions to validate this: What percentage of production code changes in the last 12 months originated from AI-assisted tooling? What is the AI tooling spend as a proportion of total engineering cost? What measurable output change correlates with AI rollout dates?
 
-Successful community spaces are designed with, not just for, the people who will use them. Participatory design processes involve:
+If a company cannot answer these questions with data, the AI-native positioning should be treated with scepticism.
 
-### Community Engagement
-- **Public meetings and design charrettes**
-- **Surveys and focus groups with diverse stakeholders**
-- **Pop-up installations to test design ideas**
-- **Ongoing feedback and adaptation**
+## Red Flag 5: CI/CD and Testing Coverage Gaps
 
-### Cultural Responsiveness
-Understanding the specific cultural context of a community is essential:
-- **Recognizing existing social patterns and traditions**
-- **Incorporating local materials and architectural vernacular**
-- **Supporting local businesses and economies**
-- **Celebrating cultural diversity through programming and design**
+Deployment frequency and test coverage are among the most reliable proxies for engineering team quality and organisational maturity. Gaps here — infrequent deployments, low automated test coverage, manual QA processes — signal future cost and integration complexity.
 
-## Technology and Smart Cities
+These are measurable from pipeline logs and repository data. They are often self-reported by target companies in ways that obscure the real picture.
 
-The integration of technology into urban planning offers new opportunities for community building:
+## Placeholder Note
 
-### Digital Infrastructure
-- **Free Wi-Fi in public spaces**
-- **Digital wayfinding and information systems**
-- **Online platforms for community organizing**
-- **Data collection for continuous improvement**
-
-### Responsive Design
-Smart city technologies can make spaces more adaptive to community needs:
-- **Lighting that responds to usage patterns**
-- **Flexible infrastructure for different events**
-- **Real-time feedback systems**
-- **Environmental monitoring for health and comfort**
-
-## Challenges and Opportunities
-
-### Gentrification and Displacement
-Well-designed community spaces can inadvertently contribute to gentrification. Planners must consider:
-- **Affordable housing preservation**
-- **Local business protection**
-- **Community ownership models**
-- **Equitable development strategies**
-
-### Climate Change Adaptation
-Urban planning must increasingly consider climate resilience:
-- **Heat island effect mitigation**
-- **Flood management and permeable surfaces**
-- **Emergency shelter and evacuation routes**
-- **Food security and urban agriculture**
-
-## Case Studies in Success
-
-### Copenhagen's Public Spaces
-Copenhagen has transformed itself into one of the world's most livable cities through strategic investment in:
-- **Extensive cycling infrastructure**
-- **Year-round public space programming**
-- **Climate-adapted design for Nordic conditions**
-- **Strong public-private partnerships**
-
-### Medellín's Urban Acupuncture
-Medellín, Colombia, has used targeted architectural interventions to transform neighborhoods:
-- **Library parks in underserved areas**
-- **Cable car systems connecting hillside communities**
-- **Green corridors along waterways**
-- **Community-led improvement projects**
-
-## The Future of Community-Centered Design
-
-As we look toward the future, several trends are shaping community-centered urban design:
-
-### Tactical Urbanism
-Temporary, low-cost interventions that test ideas before permanent implementation:
-- **Pop-up parks and parklets**
-- **Temporary bike lanes**
-- **Street art and murals**
-- **Community gardens**
-
-### Intergenerational Design
-Spaces that bring together people of all ages:
-- **Playgrounds adjacent to senior seating**
-- **Community workshops and maker spaces**
-- **Intergenerational housing models**
-- **Shared learning environments**
-
-## Conclusion
-
-The future of our cities depends on our ability to create spaces that strengthen community bonds while addressing the challenges of urbanization, climate change, and social inequality. Through thoughtful urban planning and community-centered architectural design, we can build cities that are not just efficient and sustainable, but truly livable for all their inhabitants.
-
-The most successful community spaces are those that grow and evolve with their users, adapting to changing needs while maintaining their essential character as places of gathering, exchange, and belonging. As architects and planners, our role is to provide the physical framework for community life while remaining flexible enough to support the unexpected ways that people will inhabit and transform these spaces.
+*This is a placeholder post. Real article content will be added here. The structure above demonstrates the formatting and depth expected for Arrio editorial content.*
     `,
-    author: "Elena Nakamura",
-    date: "2024-03-05",
-    readTime: "10 min read",
-    category: "URBAN PLANNING",
-    image: "/src/assets/blog-urban-planning.jpg"
-  }
+    author: "David Sparrefors",
+    date: "2026-02-12",
+    readTime: "7 min read",
+    category: "DUE DILIGENCE",
+    image: "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=800&auto=format&fit=crop&q=60",
+  },
+  {
+    id: "measure-vendor-ai-adoption-without-asking-the-vendor",
+    title: "How to Measure Vendor AI Adoption Without Asking the Vendor",
+    excerpt: "Vendors will tell you they are AI-native. Here is how to find out whether that is true using signals that don't rely on their cooperation.",
+    content: `# How to Measure Vendor AI Adoption Without Asking the Vendor
+
+Vendors will tell you they are AI-native. Every vendor will tell you this. Here is how to find out whether that is true using signals that don't rely on their cooperation.
+
+## The Problem With Vendor-Supplied AI Metrics
+
+When enterprise procurement teams or investors ask vendors about AI adoption, they receive marketing narratives. This is not cynicism — it is a structural reality. Vendors are incentivised to present their AI capabilities in the most favourable light possible, and the questions typically asked are too vague to surface meaningful data.
+
+"Do you use AI in your development process?" is not a useful question. "What percentage of production deployments in the past 90 days involved code that originated from AI-assisted tools?" is a useful question — and most vendors are not prepared to answer it with data.
+
+## External Signals Worth Analysing
+
+A meaningful picture of vendor AI maturity can be assembled from public and semi-public signals without requiring vendor cooperation.
+
+### Engineering Job Postings (Historical and Current)
+
+How vendors recruit engineers over time is one of the most reliable indicators of their actual technology stack and working practices. A vendor claiming AI-native development processes whose job postings consistently require manual QA skills or who never mentions LLM integration or AI tooling in requirements is signalling a gap.
+
+### Open Source Repository Activity
+
+Where vendors maintain public repositories — or where their engineers contribute to open source — commit patterns, tooling dependencies, and CI/CD configurations are visible. These reveal workflow maturity independent of any vendor claims.
+
+### Developer Community Footprint
+
+Conference talks, blog posts, and technical writing from a vendor's engineering team are qualitative signals. A genuinely AI-native engineering function produces engineers who write and speak about AI workflows. The absence of this output is worth noting.
+
+### Product Release Cadence
+
+AI-enabled development teams typically demonstrate measurable improvements in release frequency over time. Public release notes, changelog histories, and app store update frequencies are all accessible data points that can be analysed for velocity trends.
+
+## What to Ask When You Do Have Access
+
+For vendors who are in active procurement or partnership discussions and who will cooperate with a more detailed assessment, the most useful questions are:
+
+1. Provide a breakdown of AI tooling spend as a percentage of total engineering cost for the last four quarters.
+2. What is the measured change in deployment frequency since AI tooling was introduced? Provide pipeline logs.
+3. What percentage of code changes in the last 90 days were AI-assisted, by your own tooling's measurement?
+
+These questions require data rather than narrative. Vendors who can answer them with specifics are more likely to have genuine AI maturity. Vendors who respond with general statements about AI strategy are not.
+
+## Building a Vendor Scorecard
+
+Across a vendor portfolio, these signals can be aggregated into a standardised scorecard covering:
+
+- **AI tooling investment** (spend and headcount allocation)
+- **Delivery velocity** (release cadence over time)
+- **Workflow evidence** (public signals from engineering team)
+- **Measurable output claims** (data-backed vs narrative-backed)
+
+This gives procurement teams an objective basis for tier-ranking vendors by AI maturity — without depending on vendors to assess themselves.
+
+## Placeholder Note
+
+*This is a placeholder post. Real article content will be added here. The structure above demonstrates the formatting and depth expected for Arrio editorial content.*
+    `,
+    author: "David Sparrefors",
+    date: "2026-02-05",
+    readTime: "5 min read",
+    category: "ENTERPRISE SOFTWARE",
+    image: "https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?w=800&auto=format&fit=crop&q=60",
+  },
 ];

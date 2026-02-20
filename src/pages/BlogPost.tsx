@@ -1,165 +1,217 @@
 import { useParams, Link } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
-import Navigation from "@/components/Navigation";
+import LandingNavigation from "@/components/LandingNavigation";
+import LandingFooter from "@/components/LandingFooter";
 import { blogPosts } from "@/data/blogPosts";
 import { usePageMeta } from "@/hooks/usePageMeta";
+import { ArrowLeft } from "lucide-react";
 
 const BlogPost = () => {
   const { id } = useParams<{ id: string }>();
-  const post = blogPosts.find(p => p.id === id);
+  const post = blogPosts.find((p) => p.id === id);
 
   usePageMeta({
     path: `/blog/${id}`,
     title: post ? `${post.title} - Arrio` : "Post Not Found - Arrio",
     description: post?.excerpt ?? "The blog post you're looking for could not be found.",
+    noindex: true,
   });
 
   if (!post) {
     return (
       <div className="min-h-screen bg-background">
-        <Navigation />
-        <div className="pt-32 pb-32">
-          <div className="container mx-auto px-6">
-            <div className="max-w-4xl mx-auto text-center">
-              <h1 className="text-4xl md:text-6xl font-light text-architectural mb-8">
-                Post Not Found
-              </h1>
-              <Link 
-                to="/blog" 
-                className="text-minimal text-foreground hover:text-muted-foreground transition-colors duration-300"
-              >
-                ← BACK TO BLOG
-              </Link>
-            </div>
+        <LandingNavigation />
+        <div className="pt-48 pb-32">
+          <div className="container mx-auto px-6 max-w-4xl text-center">
+            <h1 className="text-4xl md:text-5xl font-light text-arrio-base-purple mb-8">
+              Post Not Found
+            </h1>
+            <Link
+              to="/blog"
+              className="inline-flex items-center gap-2 text-xs tracking-widest text-arrio-forest font-medium hover:text-arrio-base-purple transition-colors duration-300"
+            >
+              <ArrowLeft className="w-4 h-4" />
+              BACK TO INSIGHTS
+            </Link>
           </div>
         </div>
+        <LandingFooter />
       </div>
     );
   }
 
+  const relatedPosts = blogPosts
+    .filter((p) => p.id !== post.id && p.category === post.category)
+    .slice(0, 2);
+
   return (
     <div className="min-h-screen bg-background">
-      <Navigation />
-      
-      {/* Article Header */}
-      <article className="pt-32 pb-32">
-        <div className="container mx-auto px-6">
-          <div className="max-w-4xl mx-auto">
-            {/* Back Link */}
-            <Link 
-              to="/blog" 
-              className="inline-block text-minimal text-muted-foreground hover:text-foreground transition-colors duration-300 mb-12"
+      <LandingNavigation />
+
+      {/* Article Header — purple hero */}
+      <section className="bg-arrio-base-purple pt-40 pb-20">
+        <div className="container mx-auto px-6 max-w-4xl">
+          <Link
+            to="/blog"
+            className="inline-flex items-center gap-2 text-xs tracking-widest text-arrio-sage font-medium hover:text-white transition-colors duration-300 mb-12"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            BACK TO INSIGHTS
+          </Link>
+
+          {/* Category + meta */}
+          <div className="flex flex-wrap items-center gap-4 mb-8">
+            <span className="text-xs tracking-widest text-arrio-forest font-medium bg-arrio-forest/10 px-3 py-1 rounded">
+              {post.category}
+            </span>
+            <span className="text-white/50 text-xs">{post.date}</span>
+            <span className="text-white/30 text-xs">·</span>
+            <span className="text-white/50 text-xs">{post.readTime}</span>
+            <span className="text-white/30 text-xs">·</span>
+            <span className="text-white/50 text-xs">{post.author}</span>
+          </div>
+
+          <h1 className="text-3xl md:text-5xl lg:text-6xl font-light text-white mb-6 leading-tight">
+            {post.title}
+          </h1>
+          <p className="text-white/60 text-lg leading-relaxed max-w-2xl">
+            {post.excerpt}
+          </p>
+        </div>
+      </section>
+
+      {/* Featured Image */}
+      <div className="container mx-auto px-6 max-w-4xl -mt-1">
+        <div className="w-full aspect-[16/7] overflow-hidden">
+          <img
+            src={post.image}
+            alt={post.title}
+            loading="eager"
+            decoding="async"
+            className="w-full h-full object-cover"
+          />
+        </div>
+      </div>
+
+      {/* Article Body */}
+      <article className="py-20">
+        <div className="container mx-auto px-6 max-w-3xl">
+          <div className="prose prose-lg max-w-none">
+            <ReactMarkdown
+              components={{
+                h1: ({ children }) => (
+                  <h1 className="text-3xl md:text-4xl font-light text-arrio-base-purple mb-8 mt-12 leading-tight">
+                    {children}
+                  </h1>
+                ),
+                h2: ({ children }) => (
+                  <h2 className="text-2xl md:text-3xl font-light text-arrio-base-purple mb-6 mt-10 leading-snug">
+                    {children}
+                  </h2>
+                ),
+                h3: ({ children }) => (
+                  <h3 className="text-lg md:text-xl font-medium text-arrio-base-purple mb-4 mt-8">
+                    {children}
+                  </h3>
+                ),
+                p: ({ children }) => (
+                  <p className="mb-6 text-muted-foreground leading-relaxed text-base">
+                    {children}
+                  </p>
+                ),
+                ul: ({ children }) => (
+                  <ul className="ml-6 mb-6 space-y-2 list-disc">{children}</ul>
+                ),
+                ol: ({ children }) => (
+                  <ol className="ml-6 mb-6 space-y-2 list-decimal">{children}</ol>
+                ),
+                li: ({ children }) => (
+                  <li className="text-muted-foreground text-base leading-relaxed">{children}</li>
+                ),
+                strong: ({ children }) => (
+                  <strong className="text-arrio-base-purple font-medium">{children}</strong>
+                ),
+                blockquote: ({ children }) => (
+                  <blockquote className="border-l-2 border-arrio-forest pl-6 my-8 italic text-muted-foreground">
+                    {children}
+                  </blockquote>
+                ),
+              }}
             >
-              ← BACK TO BLOG
-            </Link>
-            
-            {/* Article Meta */}
-            <div className="mb-8">
-              <div className="flex items-center text-minimal text-muted-foreground space-x-4 mb-6">
-                <span className="bg-muted px-3 py-1 text-foreground">{post.category}</span>
-                <span>{post.date}</span>
-                <span>•</span>
-                <span>{post.readTime}</span>
-                <span>•</span>
-                <span>{post.author}</span>
+              {post.content}
+            </ReactMarkdown>
+          </div>
+
+          {/* Author block */}
+          <div className="mt-16 pt-10 border-t border-border">
+            <div className="flex items-center gap-5">
+              <div className="w-14 h-14 rounded-full bg-arrio-sage/20 border border-arrio-sage/30 flex items-center justify-center shrink-0">
+                <span className="text-arrio-forest font-medium text-lg">
+                  {post.author.split(" ").map((n) => n[0]).join("")}
+                </span>
               </div>
-              
-              <h1 className="text-4xl md:text-6xl font-light text-architectural mb-6">
-                {post.title}
-              </h1>
-              
-              <p className="text-xl text-muted-foreground leading-relaxed">
-                {post.excerpt}
-              </p>
-            </div>
-            
-            {/* Featured Image */}
-            <div className="w-full h-96 mb-12 overflow-hidden">
-              <img 
-                src={post.image} 
-                alt={post.title}
-                loading="eager"
-                decoding="async"
-                width={800}
-                height={384}
-                className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
-              />
-            </div>
-            
-            {/* Article Content - Safe Markdown Rendering */}
-            <div className="prose prose-lg max-w-none">
-              <ReactMarkdown
-                components={{
-                  h1: ({ children }) => (
-                    <h1 className="text-3xl md:text-4xl font-light text-architectural mb-8 mt-12">{children}</h1>
-                  ),
-                  h2: ({ children }) => (
-                    <h2 className="text-2xl md:text-3xl font-light text-architectural mb-6 mt-10">{children}</h2>
-                  ),
-                  h3: ({ children }) => (
-                    <h3 className="text-xl md:text-2xl font-medium text-foreground mb-4 mt-8">{children}</h3>
-                  ),
-                  p: ({ children }) => (
-                    <p className="mb-4 text-muted-foreground leading-relaxed">{children}</p>
-                  ),
-                  ul: ({ children }) => (
-                    <ul className="ml-6 mb-4 space-y-2">{children}</ul>
-                  ),
-                  li: ({ children }) => (
-                    <li className="text-muted-foreground">{children}</li>
-                  ),
-                  strong: ({ children }) => (
-                    <strong className="text-foreground font-medium">{children}</strong>
-                  ),
-                }}
-              >
-                {post.content}
-              </ReactMarkdown>
-            </div>
-            
-            {/* Author Info */}
-            <div className="mt-16 pt-8 border-t border-border">
-              <div className="flex items-center space-x-4">
-                <div className="w-16 h-16 bg-muted rounded-full"></div>
-                <div>
-                  <h3 className="text-lg font-medium text-foreground">{post.author}</h3>
-                  <p className="text-muted-foreground">Architect & Writer</p>
-                </div>
-              </div>
-            </div>
-            
-            {/* Related Posts */}
-            <div className="mt-20">
-              <h3 className="text-2xl font-light text-architectural mb-8">Related Articles</h3>
-              <div className="grid md:grid-cols-2 gap-8">
-                {blogPosts
-                  .filter(p => p.id !== post.id && p.category === post.category)
-                  .slice(0, 2)
-                  .map(relatedPost => (
-                    <Link key={relatedPost.id} to={`/blog/${relatedPost.id}`} className="group">
-                      <div className="w-full h-48 mb-4 overflow-hidden">
-                      <img 
-                          src={relatedPost.image} 
-                          alt={relatedPost.title}
-                          loading="lazy"
-                          decoding="async"
-                          width={600}
-                          height={192}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                        />
-                      </div>
-                      <h4 className="text-lg font-light text-architectural group-hover:text-muted-foreground transition-colors duration-300 mb-2">
-                        {relatedPost.title}
-                      </h4>
-                      <p className="text-minimal text-muted-foreground">{relatedPost.date} • {relatedPost.readTime}</p>
-                    </Link>
-                  ))
-                }
+              <div>
+                <p className="font-medium text-arrio-base-purple">{post.author}</p>
+                <p className="text-sm text-muted-foreground">Arrio</p>
               </div>
             </div>
           </div>
         </div>
       </article>
+
+      {/* Related Posts */}
+      {relatedPosts.length > 0 && (
+        <section className="py-20 bg-arrio-sage/10">
+          <div className="container mx-auto px-6 max-w-7xl">
+            <p className="text-xs tracking-widest text-arrio-forest font-medium mb-4">MORE FROM ARRIO</p>
+            <h3 className="text-2xl font-light text-arrio-base-purple mb-12">Related articles</h3>
+            <div className="grid md:grid-cols-2 gap-10">
+              {relatedPosts.map((related) => (
+                <Link key={related.id} to={`/blog/${related.id}`} className="group flex flex-col">
+                  <div className="aspect-[16/9] overflow-hidden mb-5">
+                    <img
+                      src={related.image}
+                      alt={related.title}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                    />
+                  </div>
+                  <span className="text-xs tracking-widest text-arrio-forest font-medium mb-3">
+                    {related.category}
+                  </span>
+                  <h4 className="text-lg font-light text-arrio-base-purple group-hover:text-arrio-forest transition-colors duration-300 mb-2 leading-snug">
+                    {related.title}
+                  </h4>
+                  <p className="text-xs text-muted-foreground">
+                    {related.date} · {related.readTime}
+                  </p>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* CTA */}
+      <section className="py-20 bg-arrio-base-purple">
+        <div className="container mx-auto px-6 max-w-7xl text-center">
+          <h2 className="text-3xl md:text-4xl font-light text-white mb-4">
+            Want to discuss what you're reading?
+          </h2>
+          <p className="text-white/60 mb-10 text-lg max-w-xl mx-auto">
+            Reach out — we'd like to hear your perspective.
+          </p>
+          <a
+            href="mailto:david@arrio.ai"
+            className="inline-block bg-arrio-forest text-white px-8 py-3.5 rounded-md text-sm font-medium hover:bg-arrio-forest/90 transition-colors"
+          >
+            Get in touch
+          </a>
+        </div>
+      </section>
+
+      <LandingFooter />
     </div>
   );
 };
