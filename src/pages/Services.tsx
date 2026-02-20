@@ -1,5 +1,6 @@
 import LandingNavigation from "@/components/LandingNavigation";
 import LandingFooter from "@/components/LandingFooter";
+import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { BarChart2, Search, Users, TrendingUp, ChevronRight, Building2, Briefcase, Target, Zap } from "lucide-react";

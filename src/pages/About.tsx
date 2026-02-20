@@ -1,7 +1,8 @@
 import LandingNavigation from "@/components/LandingNavigation";
 import LandingFooter from "@/components/LandingFooter";
+import { Link } from "react-router-dom";
 import { usePageMeta } from "@/hooks/usePageMeta";
-import { User, ImageIcon, Target, Shield, Handshake } from "lucide-react";
+import { User, ImageIcon, Target, Shield, Handshake, ChevronRight } from "lucide-react";
 
 const About = () => {
   usePageMeta({

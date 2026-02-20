@@ -4,7 +4,7 @@ import LandingNavigation from "@/components/LandingNavigation";
 import LandingFooter from "@/components/LandingFooter";
 import { blogPosts } from "@/data/blogPosts";
 import { usePageMeta } from "@/hooks/usePageMeta";
-import { ArrowLeft } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 
 const BlogPost = () => {
   const { id } = useParams<{ id: string }>();

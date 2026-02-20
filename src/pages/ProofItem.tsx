@@ -1,6 +1,6 @@
 import { useParams, Link } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
-import { ArrowLeft, Quote } from "lucide-react";
+import { ChevronRight, Quote } from "lucide-react";
 import LandingNavigation from "@/components/LandingNavigation";
 import LandingFooter from "@/components/LandingFooter";
 import { proofItems } from "@/data/proofItems";
