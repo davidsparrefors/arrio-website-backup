@@ -30,6 +30,16 @@ const Blog = () => {
       {/* Hero */}
       <section className="bg-arrio-base-purple pt-40 pb-24">
         <div className="container mx-auto px-6 max-w-7xl">
+          {/* Breadcrumb */}
+          <nav aria-label="Breadcrumb" className="mb-8">
+            <ol className="flex items-center gap-1.5 text-xs tracking-widest font-medium">
+              <li>
+                <Link to="/" className="text-white/50 hover:text-white transition-colors duration-200">Home</Link>
+              </li>
+              <li><ChevronRight className="w-3 h-3 text-white/30" /></li>
+              <li aria-current="page" className="text-white">Insights</li>
+            </ol>
+          </nav>
           <p className="text-sm tracking-widest text-arrio-sage mb-6">INSIGHTS</p>
           <div className="w-12 h-0.5 bg-arrio-forest mb-8" />
           <h1 className="text-4xl md:text-6xl lg:text-7xl font-light text-white mb-8 leading-tight max-w-3xl">
