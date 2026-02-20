@@ -1,57 +1,104 @@
 
-## Trust Centre Page — Implementation Plan
+## Documentation Page — `/documentation`
 
 ### Overview
 
-A new `/trust` route will be created as a standalone, clean page. No links will be added to the landing page, navigation, or footer. The page is designed to be a professional reference document for compliance, certificates, and security practices — inspired by the p10y trust centre structure but adapted to Arrio's brand palette and minimalist style.
+A new `/documentation` route will be created as a standalone reference page — not linked from any navigation or footer yet. The page will follow the Notion-style documentation layout: a fixed left sidebar with a hierarchical menu of sections, and a main content area that scrolls through all content (or reacts to sidebar navigation). All content sections will contain placeholder text ("More information coming soon") ready to be filled in later. The page also supports video embeds and other rich content types via placeholder slots.
 
 ---
 
-### Page Structure
+### Layout Architecture
 
-The page will follow the same layout pattern as `PrivacyPolicy.tsx` — using `LandingNavigation` and `LandingFooter`, with a `usePageMeta` hook (marked `noindex: true` since it is not meant to be publicly promoted yet).
+The page uses a two-column layout:
 
-**Sections (top to bottom):**
+```text
+┌─────────────────────────────────────────────────────────┐
+│  LandingNavigation (top bar, logo only)                 │
+├──────────────────┬──────────────────────────────────────┤
+│                  │                                       │
+│  Left Sidebar    │  Main Content Area                   │
+│  (fixed, 260px)  │  (scrollable)                        │
+│                  │                                       │
+│  • Section nav   │  Section heading                     │
+│  • Subsections   │  Body text / content                 │
+│  • Active state  │  Video placeholder                   │
+│                  │  More content...                     │
+│                  │                                       │
+└──────────────────┴──────────────────────────────────────┘
+```
 
-1. **Header block** — Arrio logo area (via LandingNavigation), page title "Trust Centre", and a brief description paragraph about Arrio's commitment to security and compliance.
+On mobile, the sidebar collapses into a top dropdown/menu toggle so the page is still usable on small screens.
 
-2. **Compliance** — A card listing current or planned compliance frameworks:
-   - GDPR
-   - ISO 27001 (planned / in progress)
-   - SOC 2 (planned)
-   Each item shown as a simple row with a badge/label and status indicator.
+---
 
-3. **Resources / Certificates** — A card with a list of document slots. Initially these will be placeholders (e.g. "ISO 27001 Certificate — coming soon") with a lock icon for items not yet uploaded. This section is designed for easy future editing when real certificates are added.
+### Sidebar Navigation Structure
 
-4. **Security Practices** — A simple section listing high-level security controls in a clean grid:
-   - Data encryption in transit and at rest
-   - Access control and authentication
-   - Regular security assessments
-   - Incident response procedures
-   - Data retention and deletion policies
+The left sidebar will contain these top-level sections, each expandable with subsections. All are placeholder content for now:
 
-5. **Subprocessors** — A minimal table listing key third-party services used:
-   - Lovable Cloud (hosting & backend)
-   - Cloudflare (CDN & security)
-   - Google Analytics (analytics, with consent)
-   - Microsoft Clarity (session analytics, with consent)
+1. **Getting Started**
+   - What is Arrio?
+   - Quick Start Guide
+   - Key Concepts
 
-6. **Contact** — A short block linking to `david@arrio.ai` for security or compliance questions, and a link to the Privacy Policy.
+2. **Platform Overview**
+   - Dashboard
+   - AI Visibility Tracking
+   - Citations & Mentions
+
+3. **Integrations**
+   - Connecting your tools
+   - API Access
+   - Webhooks
+
+4. **Account & Settings**
+   - Managing your account
+   - Billing & Plans
+   - Team & Permissions
+
+5. **Security & Compliance**
+   - Data handling
+   - Certifications
+   - GDPR & Privacy
+
+---
+
+### Main Content Sections
+
+Each section will render:
+- A large section heading
+- A short body paragraph with placeholder "More information coming soon." text
+- A **video placeholder** block (grey bordered box with a play icon and "Video coming soon" label) — ready to swap for a real `<iframe>` or `<video>` element later
+- An **info card placeholder** for screenshots or diagrams
+
+The active section in the sidebar highlights to match the user's scroll position (using `IntersectionObserver`) so it behaves like a real documentation site.
 
 ---
 
 ### Technical Details
 
 **Files to create:**
-- `src/pages/TrustCentre.tsx` — the full page component
+- `src/pages/Documentation.tsx` — full page component
 
 **Files to modify:**
-- `src/App.tsx` — add a route `<Route path="/trust" element={<TrustCentre />} />`
+- `src/App.tsx` — add `<Route path="/documentation" element={<Documentation />} />`
 
-**Styling:**
-- Uses existing Arrio brand tokens: `arrio-base-purple`, `arrio-forest`, `arrio-sage`, `arrio-blue`
-- Cards use `border border-border rounded-lg p-6` consistent with existing UI
-- No new dependencies needed — uses existing lucide-react icons (Shield, Lock, FileText, CheckCircle, Mail)
-- Page is `noindex: true` so it won't appear in search results until intentionally promoted
+**Layout approach:**
+- Uses `flex` layout: sidebar `w-64 shrink-0` fixed on the left, main content `flex-1 overflow-y-auto`
+- Sidebar is `sticky top-[72px] h-[calc(100vh-72px)] overflow-y-auto` (below the nav bar)
+- On mobile (`md:hidden`), the sidebar becomes a collapsible drawer triggered by a "Menu" button at the top of the page
+- Active section tracking via `IntersectionObserver` watching `<section id="...">` elements
 
-**Route:** `/trust` — accessible directly via URL but not linked from any navigation or footer element.
+**Content support (placeholder-ready slots):**
+- **Video block**: A styled `div` with a `Play` icon from lucide-react — easy to replace with `<iframe src="...">` when real videos are available
+- **Image/screenshot block**: A placeholder `div` with `Image` icon
+- **Code block**: A `<pre>` styled container for future code snippets
+- **Info callout**: A highlighted `div` for tips and notes
+
+**SEO:**
+- `usePageMeta` with `noindex: true` — hidden from search engines until the page is ready to publish
+- Title: `"Documentation - Arrio"`
+- No links to this page from `LandingNavigation`, `LandingFooter`, or any existing page
+
+**No new dependencies** — uses only existing lucide-react icons (`BookOpen`, `ChevronRight`, `Play`, `Image`, `Menu`, `X`, `ChevronDown`) and existing Tailwind/brand tokens.
+
+**Route:** `/documentation` — accessible via direct URL only.
