@@ -34,8 +34,8 @@ const App = () => (
           <Route path="/work" element={<InactivePage path="/work" title="Our Work" />} />
           <Route path="/services" element={<Services />} />
           <Route path="/about" element={<About />} />
-          <Route path="/blog" element={<InactivePage path="/blog" title="Insights" />} />
-          <Route path="/blog/:id" element={<InactivePage path="/blog" title="Blog Post" />} />
+          <Route path="/blog" element={<Blog />} />
+          <Route path="/blog/:id" element={<BlogPost />} />
           <Route path="/documentation" element={<Documentation />} />
           <Route path="/privacy" element={<PrivacyPolicy />} />
           <Route path="/terms" element={<TermsOfService />} />
