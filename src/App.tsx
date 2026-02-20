@@ -5,6 +5,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
 import InactivePage from "./pages/InactivePage";
+import About from "./pages/About";
 
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import Documentation from "./pages/Documentation";
@@ -29,7 +30,7 @@ const App = () => (
           <Route path="/" element={<Index />} />
           <Route path="/work" element={<InactivePage path="/work" title="Our Work" />} />
           <Route path="/services" element={<InactivePage path="/services" title="Services" />} />
-          <Route path="/about" element={<InactivePage path="/about" title="About" />} />
+          <Route path="/about" element={<About />} />
           <Route path="/contact" element={<InactivePage path="/contact" title="Contact" />} />
           <Route path="/blog" element={<InactivePage path="/blog" title="Insights" />} />
           <Route path="/blog/:id" element={<InactivePage path="/blog" title="Blog Post" />} />
