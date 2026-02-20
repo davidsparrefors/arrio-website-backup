@@ -2,6 +2,7 @@ import LandingNavigation from "@/components/LandingNavigation";
 import LandingFooter from "@/components/LandingFooter";
 import { Link } from "react-router-dom";
 import { usePageMeta } from "@/hooks/usePageMeta";
+import { ChevronRight } from "lucide-react";
 
 const TermsOfService = () => {
   usePageMeta({

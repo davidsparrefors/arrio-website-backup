@@ -2,7 +2,7 @@ import LandingNavigation from "@/components/LandingNavigation";
 import LandingFooter from "@/components/LandingFooter";
 import { Link } from "react-router-dom";
 import { usePageMeta } from "@/hooks/usePageMeta";
-import { Shield, Lock, FileText, CheckCircle, Mail, Clock } from "lucide-react";
+import { Shield, Lock, FileText, CheckCircle, Mail, Clock, ChevronRight } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 

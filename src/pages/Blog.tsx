@@ -4,6 +4,7 @@ import LandingNavigation from "@/components/LandingNavigation";
 import LandingFooter from "@/components/LandingFooter";
 import { blogPosts } from "@/data/blogPosts";
 import { usePageMeta } from "@/hooks/usePageMeta";
+import { ChevronRight } from "lucide-react";
 
 const CATEGORIES = ["ALL", "AI STRATEGY", "DUE DILIGENCE", "ENTERPRISE SOFTWARE"];
 
