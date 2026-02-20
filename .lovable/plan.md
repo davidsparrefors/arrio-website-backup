@@ -1,109 +1,128 @@
 
-## Blog Pages — `/blog` and `/blog/:id`
+## Proof Page — `/proof` and `/proof/:id`
 
-### Your CMS Question — How Blog Management Works
+### Overview
 
-There are two realistic options for managing blog content in this project:
+A dedicated "proof" section — the social credibility layer of the site — covering customer testimonials and case studies in depth. The architecture mirrors the blog system exactly: a data file drives both a listing page and individual detail pages, with a reusable `TestimonialCarousel` component that can be dropped into the landing page or any other page.
 
-**Option A — File-based (recommended for now)**
-Blog posts live in `src/data/blogPosts.ts` as a structured TypeScript data file. To add or edit a post, you either:
-- Tell me in chat ("Add a blog post about X") and I write it for you directly
-- Switch to the Code Editor view in Lovable and edit the file yourself
-
-This is clean, version-controlled, fast, and costs zero extra infrastructure. It works well for a low-to-medium publishing cadence.
-
-**Option B — Database-backed CMS (for scale)**
-Posts could be stored in the Lovable Cloud database with a simple admin dashboard (protected by a password/login) where you fill in a form and publish. This is more work to set up but gives a non-technical interface. Worth doing when you have a steady publishing cadence or multiple authors.
-
-For now, the plan uses Option A — the file-based approach — which is already half-built. We'll clean up the data structure, replace the sample architecture content with Arrio-relevant placeholder posts, and wire up the `/blog` and `/blog/:id` routes properly. The data file is structured so it's trivially easy to add a new post later.
+The page is not linked anywhere and is set to `noindex: true` until you're ready to promote it.
 
 ---
 
-### What Already Exists (and needs updating)
+### How Content Management Works
 
-- `src/pages/Blog.tsx` — exists, fully built with category filtering, grid layout, newsletter section
-- `src/pages/BlogPost.tsx` — exists, fully built with ReactMarkdown rendering, related posts, author block
-- `src/data/blogPosts.ts` — exists with 3 sample architecture posts (wrong content for Arrio)
+Same as the blog — file-based. All proof entries live in `src/data/proofItems.ts`. To add a new case or testimonial, either tell me the details in chat and I'll add it, or edit the file directly in the code editor.
 
-Both page files are styled for an architecture firm, not Arrio. They use `Navigation` (wrong component — should be `LandingNavigation`) and lack brand colour alignment. The data has wrong categories, topics, and images.
+Each entry is a single structured object. Because individual proof pages can contain both video and large quotes and numbers, each field is optional — you only populate what's relevant for that customer story.
 
 ---
 
-### Changes Overview
+### Data Structure — `src/data/proofItems.ts`
 
-**1. Update `src/data/blogPosts.ts`**
-Replace the 3 architecture placeholder posts with 3 Arrio-relevant placeholder posts covering realistic topics. New categories: `AI STRATEGY`, `DUE DILIGENCE`, `ENTERPRISE SOFTWARE`. Each post will have a proper structure with placeholder markdown body content ready to be replaced. Images will use a neutral placeholder rather than wrong architecture photos.
+Each proof item will have:
 
-New placeholder posts:
-- **"What AI Visibility Actually Means for Enterprise Software Teams"** — Category: AI STRATEGY
-- **"Five Red Flags in Software Due Diligence That M&A Teams Miss"** — Category: DUE DILIGENCE
-- **"How to Measure Vendor AI Adoption Without Asking the Vendor"** — Category: ENTERPRISE SOFTWARE
-
-**2. Rewrite `src/pages/Blog.tsx`**
-- Swap `Navigation` → `LandingNavigation` + `LandingFooter` for consistent site framing
-- Update category filters to match new categories (`ALL`, `AI STRATEGY`, `DUE DILIGENCE`, `ENTERPRISE SOFTWARE`)
-- Align hero section styling with brand patterns: `arrio-base-purple` hero, `arrio-forest` accents, `arrio-sage/10` section backgrounds
-- Remove the newsletter section (not needed — CTA button is the contact mechanism)
-- Add a clean CTA block at the bottom consistent with other pages
-- Apply `usePageMeta` with `noindex: true`
-
-**3. Rewrite `src/pages/BlogPost.tsx`**
-- Swap `Navigation` → `LandingNavigation` + `LandingFooter`
-- Align typography and colour tokens with the brand (headings in `arrio-base-purple`, accents in `arrio-forest`)
-- Author block: replace generic placeholder with a cleaner Arrio-branded format
-- Related posts section: keep but re-style
-- Apply `usePageMeta` with `noindex: true`
-
-**4. Update `src/App.tsx`**
-Replace:
-```tsx
-<Route path="/blog" element={<InactivePage path="/blog" title="Insights" />} />
-<Route path="/blog/:id" element={<InactivePage path="/blog" title="Blog Post" />} />
-```
-With:
-```tsx
-<Route path="/blog" element={<Blog />} />
-<Route path="/blog/:id" element={<BlogPost />} />
-```
-
----
-
-### Adding New Blog Posts (How-To)
-
-Once live, adding a new post is a single step — append an entry to the `blogPosts` array in `src/data/blogPosts.ts`:
-
-```
+```ts
 {
-  id: "my-post-slug",          // becomes the URL: /blog/my-post-slug
-  title: "Post Title",
-  excerpt: "Short summary shown on the blog listing card.",
-  content: `# Post Title\n\nWrite your full post in markdown here.`,
-  author: "Author Name",
-  date: "2026-02-20",
-  readTime: "5 min read",
-  category: "AI STRATEGY",     // must match one of the filter categories
-  image: "/path/to/image.jpg"  // or a URL
+  id: string                      // URL slug: /proof/my-client
+  type: "case-study" | "testimonial" | "both"
+  featured: boolean               // shown in the "featured" spotlight section
+  industry: string                // e.g. "Financial Services"
+  clientName: string              // e.g. "Global Investment Bank"
+  logo?: string                   // path to client logo (optional)
+  personName?: string             // name for the testimonial attribution
+  personRole?: string             // e.g. "CTO, Acme Corp"
+  personPhoto?: string            // circular portrait photo URL
+  quote: string                   // the pull quote (used in carousel + listing)
+  headline: string                // case study headline, e.g. "£2M in hidden dev spend uncovered"
+
+  // --- Detail page fields ---
+  summary: string                 // 1–2 sentence summary shown on listing cards
+  videoUrl?: string               // YouTube/Vimeo embed URL (optional)
+  videoCaption?: string
+  stats?: Array<{                 // large impact numbers
+    value: string                 // e.g. "£2M"
+    label: string                 // e.g. "Hidden spend identified"
+  }>
+  bodyContent?: string            // full markdown narrative (same as blog)
+  tags?: string[]                 // e.g. ["M&A", "Vendor Audit"]
 }
 ```
 
-You can either do this yourself in the code editor, or just tell me the post content and I'll add it for you.
+Starting with 4 placeholder entries across the two types and three industries — ready to be replaced with real content.
+
+---
+
+### Page Structure
+
+**`/proof` — Listing Page**
+
+1. Hero (purple banner): eyebrow "PROOF" / large headline "What Our Clients Achieve"
+2. Featured Section: 1–2 items with `featured: true` shown large with extra prominence — a big quote, the logo, the person photo, and a "Read the full story" link. This gives you a spotlight for your best case.
+3. Filter bar: `ALL` / `CASE STUDIES` / `TESTIMONIALS` — same filter pattern as Blog
+4. Grid of all proof items: cards showing logo (or placeholder), industry tag, quote excerpt, headline, person attribution and "Read more" link
+5. CTA block (purple): mailto button
+
+**`/proof/:id` — Individual Detail Page**
+
+A flexible template with sections that render only when their data is populated:
+
+1. Hero (purple): industry tag, client name, headline, and the core quote large and prominent
+2. Person attribution block: circular photo placeholder, name, role, company
+3. Stats strip (if `stats` has entries): large numbers side by side in `arrio-forest` colour — e.g. "£2M — Hidden spend identified", "40% — Productivity uplift measured"
+4. Video embed section (if `videoUrl` present): full-width responsive iframe embed with caption
+5. Full narrative body (if `bodyContent` present): rendered via `ReactMarkdown` with the same prose styling as `BlogPost`
+6. A large blockquote section: the `quote` field displayed very large with a `"` mark, full width, centred on `arrio-sage/10` background
+7. Back to proof link + CTA block
+
+---
+
+### Reusable Carousel Component — `src/components/TestimonialCarousel.tsx`
+
+This is the key reusability feature. A standalone component that:
+- Takes an optional `items` prop (defaults to all `proofItems` with a quote)
+- Displays one testimonial at a time using the existing `embla-carousel-react` (already installed)
+- Each slide shows: logo (or client name), circular person photo (or initials fallback), quote text, name, role
+- Auto-advances every 5 seconds with pause-on-hover
+- Dot indicators + prev/next arrows in brand colours
+- Can be used on the landing page, services page, or anywhere else
+
+Usage example (for the landing page later):
+```tsx
+import TestimonialCarousel from "@/components/TestimonialCarousel";
+// Drop in anywhere:
+<TestimonialCarousel />
+// Or with specific items:
+<TestimonialCarousel items={featuredItems} />
+```
+
+---
+
+### Files to Create
+
+- `src/data/proofItems.ts` — data file with interface + 4 placeholder entries
+- `src/pages/Proof.tsx` — the `/proof` listing page
+- `src/pages/ProofItem.tsx` — the `/proof/:id` detail page template
+- `src/components/TestimonialCarousel.tsx` — the reusable carousel component
+
+### Files to Modify
+
+- `src/App.tsx` — add two new routes:
+  ```tsx
+  import Proof from "./pages/Proof";
+  import ProofItem from "./pages/ProofItem";
+  // ...
+  <Route path="/proof" element={<Proof />} />
+  <Route path="/proof/:id" element={<ProofItem />} />
+  ```
 
 ---
 
 ### Technical Details
 
-**Files to modify:**
-- `src/data/blogPosts.ts` — replace sample content with 3 Arrio-relevant placeholder posts
-- `src/pages/Blog.tsx` — full rewrite for brand alignment, correct nav/footer, updated categories
-- `src/pages/BlogPost.tsx` — full rewrite for brand alignment, correct nav/footer
-- `src/App.tsx` — activate the two blog routes
-
-**Styling patterns (consistent with About/Services):**
-- `LandingNavigation` + `LandingFooter` wrappers
-- `bg-arrio-base-purple` hero with white text
-- `arrio-forest` for category badges and accent lines
-- `arrio-sage/10` for alternating section backgrounds
-- `max-w-7xl mx-auto` containers
-- `noindex: true` on both pages
-
-**No new dependencies** — `react-markdown` is already installed.
+- `noindex: true` on both pages via `usePageMeta`
+- `LandingNavigation` + `LandingFooter` wrappers consistent with all other pages
+- Video embeds use a standard `<iframe>` with `aspect-video` container — supports YouTube and Vimeo URLs
+- `ReactMarkdown` for body content (already installed, same as BlogPost)
+- `embla-carousel-react` for the carousel (already installed)
+- All brand tokens follow existing conventions: `arrio-base-purple`, `arrio-forest`, `arrio-sage`, `max-w-7xl`
+- No new dependencies required
