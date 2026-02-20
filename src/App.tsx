@@ -7,6 +7,7 @@ import Index from "./pages/Index";
 import InactivePage from "./pages/InactivePage";
 
 import PrivacyPolicy from "./pages/PrivacyPolicy";
+import TrustCentre from "./pages/TrustCentre";
 import TermsOfService from "./pages/TermsOfService";
 import NotFound from "./pages/NotFound";
 import CookieConsent from "./components/CookieConsent";
@@ -33,6 +34,7 @@ const App = () => (
           <Route path="/blog/:id" element={<InactivePage path="/blog" title="Blog Post" />} />
           <Route path="/privacy" element={<PrivacyPolicy />} />
           <Route path="/terms" element={<TermsOfService />} />
+          <Route path="/trust" element={<TrustCentre />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
