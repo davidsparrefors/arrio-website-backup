@@ -6,6 +6,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
 import InactivePage from "./pages/InactivePage";
 import About from "./pages/About";
+import Services from "./pages/Services";
 
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import Documentation from "./pages/Documentation";
