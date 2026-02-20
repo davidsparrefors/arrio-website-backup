@@ -42,6 +42,8 @@ const App = () => (
           <Route path="/privacy" element={<PrivacyPolicy />} />
           <Route path="/terms" element={<TermsOfService />} />
           <Route path="/trust" element={<TrustCentre />} />
+          <Route path="/proof" element={<Proof />} />
+          <Route path="/proof/:id" element={<ProofItem />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
