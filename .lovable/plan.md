@@ -1,69 +1,90 @@
 
-## About Us Page — `/about`
+## Changes Overview
 
-### Overview
+### 1. Remove `/contact` Route
+The `/contact` route currently renders `InactivePage`. It will be removed entirely from `src/App.tsx`. Anyone visiting `/contact` will see the standard `NotFound` page instead, which is the correct behaviour. No other files reference this route in any meaningful navigation.
 
-A new, standalone `/about` page replacing the current `InactivePage` placeholder at that route. The page uses `LandingNavigation` and `LandingFooter` for consistent framing. It follows a clean editorial layout — structured sections with tasteful image placeholders, Arrio brand colours, and no decorative excess. All copy and images are placeholder-ready; the user will fill them in later.
+---
 
-The page is **not linked** from anywhere. It replaces the `InactivePage` route entry in `App.tsx` and is set to `noindex: true` until ready to promote.
+### 2. Build `/services` Page
+
+A full-featured, brand-aligned Services page at the existing `/services` route, currently pointing to `InactivePage`. It will follow the same structure as `About.tsx` — using `LandingNavigation`, `LandingFooter`, `usePageMeta` with `noindex: true`, and the established brand token conventions.
 
 ---
 
 ### Page Structure (top to bottom)
 
-**1. Hero / Intro Block**
-A full-width banner section with a dark `arrio-base-purple` background and large headline. A horizontal rule of `arrio-forest` green acts as a brand accent. Short placeholder intro copy sits below. This gives the page immediate visual weight without being distracting.
+**1. Hero Block**
+Dark `arrio-base-purple` background, full-width banner with:
+- Eyebrow label: `SERVICES`
+- Large headline: "What We Do, and Who We Do It For"
+- Short description placeholder
 
-**2. Mission Statement — Two-Column**
-Left: large pull-quote or mission statement placeholder in big light font.
-Right: two short body paragraphs of placeholder copy explaining who Arrio is. Uses the same two-column grid pattern as `LandingOverview.tsx`.
+**2. What We Do — Service Cards**
+Four service tiles in a 2×2 grid, one per core offering. Each card has a number label, title, description, and a forest-green accent border. Using the exact data already in `src/components/Services.tsx` as a foundation:
+- **01 — AI Visibility Analysis**: Code-first productivity measurement for internal teams and vendors
+- **02 — M&A Technical Due Diligence**: Audit-grade software asset valuation
+- **03 — Vendor Performance Audits**: Third-party spend accountability and benchmarking
+- **04 — AI-Native Transformation Advisory**: Strategic guidance on decoupling headcount from growth
 
-**3. Image + Text Block (alternating layout)**
-A simple two-column section: one side is a styled image placeholder (aspect-ratio 4:3 box with a soft `arrio-sage/20` background and an `Image` icon), the other side has a heading + body copy placeholder. This is the slot for a real team photo or office image later.
+**3. Who We Do It For — Audience Section**
+A two-column grid of audience personas (same data as `LandingOverview` but expanded into a richer layout). Each persona gets a card with a bold title and a deeper description. Backgrounds alternate `bg-background` / `bg-arrio-sage/10` for visual rhythm. Personas:
+- C-Level Executives
+- Procurement Teams
+- M&A & Due Diligence
+- AI-Native Transformation Leaders
 
-**4. Values / Principles — Three Cards**
-A row of three simple cards, each with a small forest-green icon, a short title ("Clarity", "Integrity", "Partnership"), and a single placeholder sentence. Uses `border border-border rounded-lg p-6` consistent with TrustCentre cards.
+**4. How It Works — Three-Step Process**
+A horizontal three-step strip on a light `arrio-sage/10` background:
+1. Scoping & Data Access
+2. Analysis & Benchmarking
+3. Insight Delivery
 
-**5. Team Section**
-A clean grid of three person cards (3 columns on desktop, 1 on mobile). Each card has:
-- A circular image placeholder (`bg-arrio-sage/20`, `rounded-full`, `User` icon)
-- Name placeholder: "Team Member Name"
-- Title placeholder: "Role / Title"
-- Short bio placeholder sentence
+Each step has a numbered circle, title, and short placeholder description. Arrows connect the steps on desktop.
 
-This section is the most easily populated with real content later.
+**5. Case Studies / Customer Stories**
+A section heading "Case Studies" with a `border-l-2 border-arrio-forest` accent. Three case study cards in a grid, each containing:
+- Industry label (e.g. "Financial Services", "Technology", "Private Equity")
+- Placeholder headline (e.g. "Identifying £2M in Hidden Dev Spend")
+- Short paragraph placeholder
+- A subtle `bg-arrio-sage/10` card background
 
-**6. Contact CTA Block**
-A simple `arrio-base-purple` background strip with white text: "Want to know more?" and a mailto link button styled consistently with the landing page CTA (`bg-arrio-forest`).
+All cards clearly marked as "Case study coming soon" placeholders for easy population later.
+
+**6. Testimonials**
+A `bg-arrio-base-purple` full-width section with two large testimonial quote cards side-by-side. Each contains:
+- A large `"` quote mark in `arrio-forest`
+- Placeholder quote text in white/70
+- Placeholder name and company attribution
+- Clearly marked as placeholders
+
+**7. CTA Block**
+Reuses the same CTA pattern as `LandingCTA.tsx`: gradient background, headline "Ready to see what your software is really doing?", and a mailto button linking to `david@arrio.ai`.
 
 ---
 
 ### Technical Details
 
 **Files to create:**
-- `src/pages/About.tsx` — the full page component (note: `src/components/About.tsx` exists as a section component but there is no `src/pages/About.tsx` — confirmed by the existing route pointing to `InactivePage`)
+- `src/pages/Services.tsx` — note: there is already a `src/pages/Services.tsx` in the codebase (shown in the initial file listing) but it currently renders a very minimal layout. This will be fully replaced.
 
 **Files to modify:**
-- `src/App.tsx` — replace:
-  ```tsx
-  <Route path="/about" element={<InactivePage path="/about" title="About" />} />
-  ```
-  with:
-  ```tsx
-  <Route path="/about" element={<About />} />
-  ```
+- `src/App.tsx`:
+  - Remove the `/contact` route entirely
+  - Replace `<Route path="/services" element={<InactivePage path="/services" title="Services" />} />` with `<Route path="/services" element={<Services />} />`
+  - Add `import Services from "./pages/Services";`
 
-**Styling approach:**
-- Hero uses `bg-arrio-base-purple` with white text, consistent with the footer
-- Section backgrounds alternate between `bg-background` and `bg-arrio-sage/10` (same as `LandingOverview`) for visual rhythm
-- Brand accent lines use `border-l-2 border-arrio-forest` (same pattern as `LandingOverview`)
-- Image placeholders: `aspect-video rounded-lg bg-arrio-sage/20 flex items-center justify-center`
-- Icons from lucide-react: `User`, `Image`, `Target`, `Shield`, `Handshake`
-- All cards and section containers follow the `max-w-7xl mx-auto` convention
+**Styling:**
+- Follows exactly the same patterns as `About.tsx` and `TrustCentre.tsx`
+- `LandingNavigation` + `LandingFooter` wrappers
+- `max-w-7xl mx-auto` containers
+- `border-l-2 border-arrio-forest` accent marks
+- `bg-arrio-sage/10` alternating section backgrounds
+- `arrio-base-purple` for hero and testimonials backgrounds
+- lucide-react icons: `BarChart2`, `Search`, `Users`, `TrendingUp`, `ChevronRight`, `Quote`
 
 **SEO:**
-- `usePageMeta` with `noindex: true`
-- Title: `"About Us - Arrio"`
-- Description: placeholder description about Arrio's mission
+- `noindex: true` — hidden from search engines
+- Title: `"Services - Arrio"`
 
 **No new dependencies** needed.
