@@ -7,6 +7,7 @@ import Index from "./pages/Index";
 import InactivePage from "./pages/InactivePage";
 
 import PrivacyPolicy from "./pages/PrivacyPolicy";
+import Documentation from "./pages/Documentation";
 import TrustCentre from "./pages/TrustCentre";
 import TermsOfService from "./pages/TermsOfService";
 import NotFound from "./pages/NotFound";
@@ -32,6 +33,7 @@ const App = () => (
           <Route path="/contact" element={<InactivePage path="/contact" title="Contact" />} />
           <Route path="/blog" element={<InactivePage path="/blog" title="Insights" />} />
           <Route path="/blog/:id" element={<InactivePage path="/blog" title="Blog Post" />} />
+          <Route path="/documentation" element={<Documentation />} />
           <Route path="/privacy" element={<PrivacyPolicy />} />
           <Route path="/terms" element={<TermsOfService />} />
           <Route path="/trust" element={<TrustCentre />} />
