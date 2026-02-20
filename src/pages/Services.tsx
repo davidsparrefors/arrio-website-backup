@@ -1,5 +1,6 @@
 import LandingNavigation from "@/components/LandingNavigation";
 import LandingFooter from "@/components/LandingFooter";
+import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { BarChart2, Search, Users, TrendingUp, ChevronRight, Building2, Briefcase, Target, Zap } from "lucide-react";
@@ -139,6 +140,16 @@ const Services = () => {
       {/* ── Hero ──────────────────────────────────────────────────────── */}
       <section className="bg-arrio-base-purple pt-40 pb-24">
         <div className="container mx-auto px-6 max-w-7xl">
+          {/* Breadcrumb */}
+          <nav aria-label="Breadcrumb" className="mb-8">
+            <ol className="flex items-center gap-1.5 text-xs tracking-widest font-medium">
+              <li>
+                <Link to="/" className="text-white/50 hover:text-white transition-colors duration-200">Home</Link>
+              </li>
+              <li><ChevronRight className="w-3 h-3 text-white/30" /></li>
+              <li aria-current="page" className="text-white">Services</li>
+            </ol>
+          </nav>
           <p className="text-sm tracking-widest text-arrio-sage mb-6">SERVICES</p>
           <h1 className="text-4xl md:text-6xl lg:text-7xl font-light text-white mb-8 leading-tight max-w-4xl">
             What We Do, and Who We Do It For

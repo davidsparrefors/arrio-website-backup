@@ -2,7 +2,7 @@ import LandingNavigation from "@/components/LandingNavigation";
 import LandingFooter from "@/components/LandingFooter";
 import { Link } from "react-router-dom";
 import { usePageMeta } from "@/hooks/usePageMeta";
-import { Shield, Lock, FileText, CheckCircle, Mail, Clock } from "lucide-react";
+import { Shield, Lock, FileText, CheckCircle, Mail, Clock, ChevronRight } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 
@@ -47,6 +47,17 @@ const TrustCentre = () => {
       <LandingNavigation />
       <main id="main-content" className="pt-32 pb-20">
         <div className="container mx-auto px-6 max-w-3xl">
+
+          {/* Breadcrumb */}
+          <nav aria-label="Breadcrumb" className="mb-8">
+            <ol className="flex items-center gap-1.5 text-xs tracking-widest font-medium">
+              <li>
+                <Link to="/" className="text-muted-foreground hover:text-foreground transition-colors duration-200">Home</Link>
+              </li>
+              <li><ChevronRight className="w-3 h-3 text-arrio-forest/40" /></li>
+              <li aria-current="page" className="text-foreground">Trust Centre</li>
+            </ol>
+          </nav>
 
           {/* Header */}
           <div className="mb-12">

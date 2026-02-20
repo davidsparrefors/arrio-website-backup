@@ -4,7 +4,7 @@ import LandingNavigation from "@/components/LandingNavigation";
 import LandingFooter from "@/components/LandingFooter";
 import { blogPosts } from "@/data/blogPosts";
 import { usePageMeta } from "@/hooks/usePageMeta";
-import { ArrowLeft } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 
 const BlogPost = () => {
   const { id } = useParams<{ id: string }>();
@@ -30,8 +30,7 @@ const BlogPost = () => {
               to="/blog"
               className="inline-flex items-center gap-2 text-xs tracking-widest text-arrio-forest font-medium hover:text-arrio-base-purple transition-colors duration-300"
             >
-              <ArrowLeft className="w-4 h-4" />
-              BACK TO INSIGHTS
+              ← BACK TO INSIGHTS
             </Link>
           </div>
         </div>
@@ -48,16 +47,22 @@ const BlogPost = () => {
     <div className="min-h-screen bg-background">
       <LandingNavigation />
 
-      {/* Article Header — purple hero */}
       <section className="bg-arrio-base-purple pt-40 pb-20">
         <div className="container mx-auto px-6 max-w-4xl">
-          <Link
-            to="/blog"
-            className="inline-flex items-center gap-2 text-xs tracking-widest text-arrio-sage font-medium hover:text-white transition-colors duration-300 mb-12"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            BACK TO INSIGHTS
-          </Link>
+          {/* Breadcrumb */}
+          <nav aria-label="Breadcrumb" className="mb-12">
+            <ol className="flex items-center gap-1.5 text-xs tracking-widest font-medium">
+              <li>
+                <Link to="/" className="text-white/50 hover:text-white transition-colors duration-200">Home</Link>
+              </li>
+              <li><ChevronRight className="w-3 h-3 text-white/30" /></li>
+              <li>
+                <Link to="/blog" className="text-white/50 hover:text-white transition-colors duration-200">Insights</Link>
+              </li>
+              <li><ChevronRight className="w-3 h-3 text-white/30" /></li>
+              <li aria-current="page" className="text-white truncate max-w-[200px] md:max-w-none">{post.title}</li>
+            </ol>
+          </nav>
 
           {/* Category + meta */}
           <div className="flex flex-wrap items-center gap-4 mb-8">

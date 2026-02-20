@@ -1,6 +1,6 @@
 import { useParams, Link } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
-import { ArrowLeft, Quote } from "lucide-react";
+import { ChevronRight, Quote } from "lucide-react";
 import LandingNavigation from "@/components/LandingNavigation";
 import LandingFooter from "@/components/LandingFooter";
 import { proofItems } from "@/data/proofItems";
@@ -56,8 +56,7 @@ const ProofItem = () => {
               to="/proof"
               className="inline-flex items-center gap-2 text-xs tracking-widest text-arrio-forest font-medium hover:text-arrio-base-purple transition-colors duration-300"
             >
-              <ArrowLeft className="w-4 h-4" />
-              BACK TO PROOF
+              ← BACK TO PROOF
             </Link>
           </div>
         </div>
@@ -84,13 +83,20 @@ const ProofItem = () => {
       {/* ── Hero ──────────────────────────────────────────────────────────── */}
       <section className="bg-arrio-base-purple pt-40 pb-24">
         <div className="container mx-auto px-6 max-w-4xl">
-          <Link
-            to="/proof"
-            className="inline-flex items-center gap-2 text-xs tracking-widest text-arrio-sage font-medium hover:text-white transition-colors duration-300 mb-12"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            BACK TO PROOF
-          </Link>
+          {/* Breadcrumb */}
+          <nav aria-label="Breadcrumb" className="mb-12">
+            <ol className="flex items-center gap-1.5 text-xs tracking-widest font-medium">
+              <li>
+                <Link to="/" className="text-white/50 hover:text-white transition-colors duration-200">Home</Link>
+              </li>
+              <li><ChevronRight className="w-3 h-3 text-white/30" /></li>
+              <li>
+                <Link to="/proof" className="text-white/50 hover:text-white transition-colors duration-200">Proof</Link>
+              </li>
+              <li><ChevronRight className="w-3 h-3 text-white/30" /></li>
+              <li aria-current="page" className="text-white truncate max-w-[200px] md:max-w-none">{item.clientName}</li>
+            </ol>
+          </nav>
 
           {/* Meta badges */}
           <div className="flex flex-wrap items-center gap-3 mb-8">
