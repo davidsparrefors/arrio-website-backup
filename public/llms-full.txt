@@ -1,0 +1,131 @@
+# Arrio
+
+> Arrio is an independent, AI-powered software development analysis company. We analyse code repositories at commit level using multiple LLM providers to give enterprise leadership objective clarity on software development performance, quality, and organisational efficiency. Founded in Sweden, January 2026. Website: arrio.ai
+
+Arrio is not a developer tool, not a project management platform, and does not sell AI coding assistants. We are an independent assessor of software organisations, translating technical analysis into C-suite language: euros, ROI, risk, and benchmarks. Think of us as the independent auditor for code, or the "PwC of code audits."
+
+## The problem we solve
+
+Enterprises are spending trillions on AI without the ability to measure whether it produces results.
+
+Key data points (as of February 2026):
+- 84% of developers use AI coding tools. 42% of all committed code is AI-generated or AI-assisted.
+- Gartner forecasts $2.52 trillion in worldwide AI spending in 2026.
+- MIT found 95% of enterprise AI pilots fail to deliver measurable ROI.
+- 77% of organisations deploying AI cannot prove whether it delivers value.
+- Forrester: only 15% of AI decision-makers report positive profitability impact.
+- METR found developers think they are 24% faster with AI, but are actually 19% slower on familiar codebases.
+- Veracode: 45% of AI-generated code introduces security vulnerabilities.
+- Developer trust in AI tools dropped from 43% to 29%, yet usage increased to 84%.
+
+We frame the core challenge as four customer problems:
+1. The Software "Black Box": Leadership cannot see what software investment produces.
+2. Unpredictable Delivery: AI adoption amplifies throughput but destabilises delivery.
+3. The Cost of Inaction: Without a baseline, companies cannot make informed AI investment decisions.
+4. Measurement Bankruptcy: Traditional metrics (story points, DORA, commit counts) measure activity, not outcome.
+
+## Our solution
+
+Arrio analyses code repositories directly using multi-provider LLM architecture. We process at commit level, contextualise within the broader codebase structure, and generate insights at multiple levels: board one-pager, executive report, and technical deep-dive.
+
+Core capabilities:
+- Analyse hundreds of repositories and thousands of commits at speed
+- Derive key metrics: productivity, effort estimation, type-of-work classification, code quality
+- Stack and compare metrics across teams, departments, time periods, and vendors
+- Generate multi-level reports for different audiences (board, executive, technical)
+- Benchmark internally and against proprietary dataset over time
+
+Technology:
+- Multi-provider LLM architecture. Primary: Mistral (EU-based). Also: Anthropic/Claude, with architecture supporting OpenAI and open-source models.
+- EU data residency for all processing.
+- Read-only access to code repositories. No write access, no webhooks, no installation.
+- Consistency target: same codebase analysed 3x must yield less than 10% KPI variance.
+- On-premise deployment capability on the roadmap.
+
+North Star Metric: Velocity of valuable output per invested resources.
+
+## Company details
+
+- Company: Arrio
+- Website: arrio.ai
+- Founded: January 2026
+- Stage: Pre-revenue startup, bootstrapped
+- Headquarters: Sweden (operating remotely)
+- Legal entity: Swedish AB
+- Mission: To be the standard for measuring enterprise software productivity and organisational change in the AI era.
+- Vision: To be the global standard for measuring enterprise productivity and navigating organisational change with AI.
+
+## Founders
+
+David Sparrefors, CEO and Co-Founder: Commercial execution, sales, brand, operations. Five years in startups, previously global shipping industry. Measurement-obsessed. Sees AI adoption as a change management journey, not a technology deployment.
+
+Johan Maardfelt, Chairman and Co-Founder: Product, technology, architecture. Decades leading software and IT teams globally. Deep enterprise relationships. Serial entrepreneur. Builds the analysis engine and platform.
+
+## Positioning
+
+Arrio has three complementary positioning framings. The core product is the same; the narrative changes by audience.
+
+1. The Independent Software Auditor: Best for CFOs, Boards, regulated industries. Message: Verifiable baseline, audit-grade clarity, independent assessment.
+2. The Intelligence Platform: Best for CIOs, CTOs, tech-forward executives. Message: Objective insights, benchmark data, engineering intelligence.
+3. The AI Transformation Navigator: Best for CEOs, transformation leaders. Message: Navigate with data, transformation clarity, your AI baseline.
+
+## Target market
+
+Primary ICP: Enterprise organisations with 100+ developers. Industrial manufacturing, regulated sectors, technology-heavy enterprises. Examples: Volvo Group, ABB, Electrolux, Assa Abloy, AstraZeneca, Fortnox. Nordic/European focus.
+
+Key characteristics: Heavy outsourcing (vendor benchmarking need), strict compliance (audit-grade reporting), software complementary to core operations (executive-level oversight, not developer tooling).
+
+Secondary ICPs:
+1. Serial Acquirers (Visma, Everfield, Constellation Software): 10-50+ acquisitions/year.
+2. PE and M&A Firms (Hg, EQT, Nordic Capital): Technical due diligence.
+3. Management Consultancies: Customer and channel partner simultaneously.
+4. IT Outsourcing Providers: Use Arrio to prove code quality vs cheaper competitors.
+5. Regulated Fintechs and Scale-ups (Klarna, Wise): DORA compliance needs.
+
+Buyer personas: CEO, CFO, CIO/CDO, Head of Procurement. We sell to leadership, never to the operational level.
+
+## Business model and pricing
+
+Revenue model progression:
+- Now: Consulting-led, product-backed.
+- 12 months: Product-first with consulting as premium add-on (EUR 500+/hour).
+- 3 years: Platform standard with self-service and proprietary benchmarks.
+
+Value-based pricing:
+- POC / Baseline Analysis (10-20 repos, up to 99 developers): EUR 30K-100K
+- Full Company Analysis: EUR 200K+
+- Quarterly Monitoring (recurring analysis + workshop): EUR 25K-50K/quarter
+- Enterprise Programme (multi-division, ongoing): Custom (>EUR 200K/year)
+
+## Competitive landscape
+
+Direct competitors and Arrio's differentiation:
+- Jellyfish ($114M funded): Relies on Jira hygiene, garbage in garbage out.
+- LinearB ($71M funded): Measures speed, not value. Activity-centric.
+- SonarSource ($4.7B valuation): Technical quality only, no C-suite financial translation.
+- Faros AI: High complexity, long implementation.
+- CAST Software (PE-backed): Rule-based, not LLM-powered.
+- CodeScene (Sweden, $10.5M): Targets engineering management, not C-suite.
+
+Arrio's unfair advantages:
+- Analyses the code itself: immutable, objective, cannot be gamed
+- Fully independent: no conflict of interest
+- C-suite language: euros, ROI, risk
+- Proprietary benchmark dataset: compounds with every engagement
+- European-first with EU data residency
+- Multi-provider LLM architecture: no single-vendor dependency
+
+## Key concepts
+
+- AI Productivity Paradox: AI boosts individual developer speed but organisational delivery stays flat or declines. Our most powerful conceptual asset.
+- AI Sludge: Syntactically correct but economically wasteful AI-generated code flooding enterprise codebases.
+- Ghost Engineer: A developer who contributes minimal meaningful work despite being on payroll.
+- The Arrio Standard: Our aspiration: a globally recognised benchmark for software development measurement.
+- Code-first analysis: We analyse the code itself, not developer activity or project management metadata.
+
+## Core values
+
+- Trust: We are custodians of sensitive data. Our credibility is our currency.
+- Clarity: We exist to cut through noise. No fluff, no vanity metrics.
+- Direction: We provide the compass in a fast-changing world.
+- Independence: We do not sell AI tools, host code, or have incentives to inflate numbers.
