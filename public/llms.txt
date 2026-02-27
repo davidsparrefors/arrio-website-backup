@@ -1,35 +1,40 @@
 # Arrio
 
-> Software Visibility in the AI Era
+> Arrio is an independent, AI-powered software development analysis company. We analyse code repositories at commit level using multiple LLM providers to give enterprise leadership objective clarity on software development performance, quality, and organisational efficiency. Founded in Sweden, January 2026. Website: arrio.ai
 
-## About
+Arrio is not a developer tool, not a project management platform, and does not sell AI coding assistants. We are an independent assessor of software organisations, translating technical analysis into C-suite language: euros, ROI, risk, and benchmarks. Think of us as the independent auditor for code.
 
-Arrio is a code-first software analytics consultancy for enterprise. We help organisations navigate the transformation to AI-native by shifting from subjective "coder-first" tracking to standardised "code-first" analysis. Our approach provides objective clarity into software development performance, quality, and risk.
+We solve a specific problem: enterprises spend trillions on AI without the ability to measure whether it produces results. 84% of developers use AI coding tools, yet 77% of organisations cannot prove whether AI delivers value. Research shows developers believe they are 24% faster with AI, but are actually 19% slower on familiar codebases. 45% of AI-generated code introduces security vulnerabilities. This is what we call the AI Productivity Paradox.
 
-## Who We Serve
+Arrio analyses hundreds of repositories and thousands of commits at speed. We derive metrics on productivity, effort estimation, type-of-work classification, and code quality. We stack and compare these across teams, departments, time periods, and vendors. We generate reports for different audiences: board one-pagers, executive reports, and technical deep-dives.
 
-- C-Level Executives seeking objective software development insights
-- Procurement Teams evaluating software vendors and partners
-- M&A and Technical Due Diligence teams assessing code assets
-- AI-Native Transformation leaders modernising development organisations
+Our technology uses a multi-provider LLM architecture. Primary provider: Mistral (EU-based). Also: Anthropic/Claude. Architecture supports provider switching. All processing uses EU data residency. We require only read-only access to code repositories. No write access, no webhooks, no installation in customer environments.
 
-## Core Offering
+## Company details
 
-Proof-of-value analysis of your software development organisation. We analyse your codebase and development processes to deliver objective, data-driven insights — replacing subjective opinion with standardised measurement.
+- [Arrio website](https://arrio.ai): Main company website
+- [About Arrio](https://arrio.ai/about): Company background, founders, and mission
+- [Contact](https://arrio.ai/contact): Get in touch with the Arrio team
 
-## Contact
+## What we do
 
-- Email: david@arrio.ai
-- LinkedIn: https://www.linkedin.com/company/arrio-ai
+- [The AI Productivity Paradox](https://arrio.ai/ai-productivity-paradox): Our core thesis on why enterprises need independent measurement of AI-assisted software development
+- [Our approach](https://arrio.ai/approach): How Arrio analyses code repositories using AI at commit level to measure quality, velocity, and value
+- [For executives](https://arrio.ai/executives): How Arrio translates software development data into financial and strategic insights for leadership
 
-## Key Pages
+## Key facts
 
-- Homepage: https://arrio.ai
-- Services: https://arrio.ai/services
-- About: https://arrio.ai/about
-- Proof (Case Studies): https://arrio.ai/proof
-- Insights (Blog): https://arrio.ai/blog
-- Documentation: https://arrio.ai/documentation
-- Trust Centre: https://arrio.ai/trust
-- Privacy Policy: https://arrio.ai/privacy
-- Terms of Service: https://arrio.ai/terms
+- **Founded:** January 2026, Sweden (Swedish AB)
+- **Stage:** Pre-revenue startup, bootstrapped
+- **Founders:** David Sparrefors (CEO) and Johan Mårdfelt (Chairman)
+- **Target market:** Enterprise organisations with 100+ developers, Nordic/European focus
+- **Positioning:** The independent software auditor. The intelligence platform. The AI transformation navigator.
+- **North Star Metric:** Velocity of valuable output per invested resources
+- **Core values:** Trust, Clarity, Direction, Independence
+- **Data residency:** EU only
+- **Pricing:** Value-based. POC/Baseline from EUR 30K. Full company analysis from EUR 200K+.
+
+## Optional
+
+- [Blog](https://arrio.ai/blog): Insights on AI productivity, software measurement, and enterprise transformation
+- [LinkedIn](https://linkedin.com/company/arrio-ai): Company updates and thought leadership
