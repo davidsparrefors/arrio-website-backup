@@ -30,9 +30,47 @@
       "@graph": [
         {
           "@type": "Organization",
+          "@id": "https://arrio.ai/#organization",
           "name": "Arrio",
           "url": "https://arrio.ai",
-          "logo": "https://arrio.ai/favicon.png",
+          "logo": "https://arrio.ai/logo.svg",
+          "description": "Arrio provides enterprise leadership with objective, AI-powered clarity on software development performance and organisational efficiency. We analyse code repositories at commit level using multiple LLM providers to measure quality, velocity, and value.",
+          "foundingDate": "2026-01",
+          "founder": [
+            {
+              "@type": "Person",
+              "@id": "https://arrio.ai/#david-sparrefors",
+              "name": "David Sparrefors",
+              "jobTitle": "CEO & Co-Founder",
+              "description": "Commercial execution, sales, brand, and operations. Five years in startups, previously global shipping industry.",
+              "worksFor": { "@id": "https://arrio.ai/#organization" }
+            },
+            {
+              "@type": "Person",
+              "@id": "https://arrio.ai/#johan-mardfelt",
+              "name": "Johan Mårdfelt",
+              "jobTitle": "Chairman & Co-Founder",
+              "description": "Product, technology, and architecture. Decades leading software and IT teams globally. Serial entrepreneur.",
+              "worksFor": { "@id": "https://arrio.ai/#organization" }
+            }
+          ],
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "SE"
+          },
+          "areaServed": "Europe",
+          "knowsAbout": [
+            "Software development analysis",
+            "AI productivity measurement",
+            "Code quality assessment",
+            "Engineering intelligence",
+            "Enterprise software auditing",
+            "AI transformation governance",
+            "Vendor benchmarking",
+            "Technical due diligence"
+          ],
+          "slogan": "Objective, AI-powered clarity on software development performance",
+          "keywords": "software development analysis, AI productivity paradox, code audit, engineering intelligence, enterprise software measurement, AI-generated code quality, developer productivity, vendor benchmarking, technical due diligence",
           "contactPoint": {
             "@type": "ContactPoint",
             "email": "david@arrio.ai",
@@ -44,8 +82,101 @@
         },
         {
           "@type": "WebSite",
+          "@id": "https://arrio.ai/#website",
+          "url": "https://arrio.ai",
           "name": "Arrio",
-          "url": "https://arrio.ai"
+          "publisher": { "@id": "https://arrio.ai/#organization" }
+        },
+        {
+          "@type": "Service",
+          "@id": "https://arrio.ai/#service-poc",
+          "name": "POC / Baseline Analysis",
+          "description": "AI-powered analysis of 10-20 code repositories covering up to 99 developers. Establishes an objective baseline of software development performance, quality, and velocity.",
+          "provider": { "@id": "https://arrio.ai/#organization" },
+          "serviceType": "Software Development Analysis",
+          "areaServed": "Europe"
+        },
+        {
+          "@type": "Service",
+          "@id": "https://arrio.ai/#service-full",
+          "name": "Full Company Analysis",
+          "description": "Comprehensive AI-powered analysis of an entire software organisation. Measures productivity, code quality, effort estimation, and type-of-work classification across all teams, departments, and vendors.",
+          "provider": { "@id": "https://arrio.ai/#organization" },
+          "serviceType": "Software Development Analysis",
+          "areaServed": "Europe"
+        },
+        {
+          "@type": "Service",
+          "@id": "https://arrio.ai/#service-monitoring",
+          "name": "Quarterly Monitoring",
+          "description": "Recurring AI-powered software development analysis with executive workshop. Tracks progress, benchmarks performance, and measures the impact of AI adoption over time.",
+          "provider": { "@id": "https://arrio.ai/#organization" },
+          "serviceType": "Software Development Monitoring",
+          "areaServed": "Europe"
+        }
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What does Arrio do?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Arrio analyses code repositories at commit level using AI (multiple LLM providers) to measure the quality, velocity, and value of software development. We translate technical analysis into C-suite language: euros, ROI, risk, and benchmarks. We are an independent assessor of software organisations, not a developer tool."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the AI Productivity Paradox?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The AI Productivity Paradox describes the finding that AI boosts individual developer speed but organisational delivery stays flat or declines. Research by METR shows developers believe they are 24% faster with AI tools, but are actually 19% slower on familiar codebases. Meanwhile, 45% of AI-generated code introduces security vulnerabilities (Veracode). Arrio helps enterprises measure and navigate this paradox."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Who is Arrio for?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Arrio serves enterprise organisations with 100+ developers, particularly in industrial manufacturing, regulated sectors, and technology-heavy enterprises across the Nordics and Europe. Our buyers are CEOs, CFOs, CIOs, and Heads of Procurement. We also serve serial acquirers, PE and M&A firms conducting technical due diligence, and IT outsourcing providers proving code quality."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does Arrio analyse code?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Arrio uses a multi-provider LLM architecture to analyse code repositories at commit level. Our primary LLM provider is Mistral (EU-based), with Anthropic/Claude as a secondary provider. We require only read-only access to code repositories. No write access, no webhooks, no installation in customer environments. All processing uses EU data residency."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is Arrio different from developer productivity tools like Jellyfish or LinearB?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Arrio analyses the code itself, which is immutable and objective. Competitors like Jellyfish rely on Jira data quality, and LinearB measures speed rather than value. Arrio is fully independent (no conflict of interest), speaks C-suite language (euros, ROI, risk), maintains EU data residency, and builds a proprietary benchmark dataset that compounds with every engagement."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is AI Sludge?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "AI Sludge is a term coined by Arrio to describe syntactically correct but economically wasteful AI-generated code that floods enterprise codebases. It passes basic checks but adds complexity, technical debt, and maintenance burden without delivering proportional value."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where is Arrio based?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Arrio is a Swedish AB (limited company) headquartered in Sweden, operating remotely. Founded in January 2026 by David Sparrefors (CEO) and Johan Mårdfelt (Chairman). All data processing uses EU data residency."
+          }
         }
       ]
     }
